@@ -1,0 +1,314 @@
+{
+  "repository": "https://github.com/krkrsdl2/krkrsdl2.git",
+  "revision": "f6e620b1938310647737d14c2ca049466973762b",
+  "sourceDateEpoch": 1780275126,
+  "submodules": {
+    "external/FAudio": "e787ed76558db49927e2cce6f08735b93870bb16",
+    "external/SDL": "53dea9830964eee8b5c2a7ee0a65d6e268dc78a1",
+    "external/krkrz": "b11c43a07543756fcb943a60ff0a949a7f470f10",
+    "external/meson_toolchains": "10c83e8aee101382925d29e14bb8b8c683afd71b",
+    "external/simde": "dd0b662fd8cf4b1617dbbb4d08aa053e512b08e4",
+    "external/zlib": "cacf7f1d4e3d44d871b605da3b647f07d718623f"
+  },
+  "schemaVersion": 1,
+  "reference": "krkrw e39711aa3255; upstream sources only, no patches applied",
+  "nestedSubmodules": {
+    "external/krkrz": {
+      "external/freetype": "09d514321424e5ddf30f3dc84a559efaa6c99415",
+      "external/jxrlib": "392d1c390607e673007633bdd68c3715c9e1fc0d",
+      "external/libjpeg-turbo": "70e1c3cee7bdf32dee7ec8d874fb0bd8be37862e",
+      "external/libogg": "17c16b0d0f319eb9d9aed6732eb4580902697223",
+      "external/lpng": "5ed2d0a148e477534871b5d99ec790518afdf689",
+      "external/onig": "2175d162b5d3d37b776edc8f2ab623bcf67e1b89",
+      "external/opus": "4f7980ccf0d7931700dd882630007c1fb8038ec4",
+      "external/opusfile": "f1448619271143099b3c283626a6bed9767308c3"
+    }
+  },
+  "excludedOptionalSubmodules": [
+    "external/krkrz/external/angle",
+    "external/krkrz/external/baseclasses",
+    "external/krkrz/external/glm"
+  ],
+  "extraSources": {
+    "ThirdParty/RuntimeSources/boost_1_85_0.tar.bz2": {
+      "url": "https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2",
+      "sha256": "7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617"
+    },
+    "ThirdParty/RuntimeSources/SaveStructWriter/Writer.hpp": {
+      "url": "https://raw.githubusercontent.com/wamsoft/json/331577f704d1d64c648646f2a4fdfd4b816f9387/Writer.hpp",
+      "sha256": "62030d2c491534f67ebfcb1b4e457ead4018e6136d538e67cd4ab95a790a9d5a"
+    },
+    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.cpp": {
+      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/cpp/core/base/KAGParser.cpp",
+      "sha256": "81d3f40bf69c16413436b427e6530b96756d97852ffecec4e2811fc248952031"
+    },
+    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": {
+      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/cpp/core/base/KAGParser.h",
+      "sha256": "60575b085888bbb960d8c61195d18210ef515ffbb8717899b8260ee265c85c3e"
+    },
+    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": {
+      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/LICENSE",
+      "sha256": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d"
+    },
+    "ThirdParty/RuntimeSources/Extrans/common.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/common.h",
+      "sha256": "c2a21ae36e6eb5ff621f80248c5490898c00cc8b479de4168c2e89f3c423e53b"
+    },
+    "ThirdParty/RuntimeSources/Extrans/mosaic.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/mosaic.cpp",
+      "sha256": "c802b1f9d176155abc2aaafbc0f5b6b932481507cff3038d5d4b08e2a55a0cf2"
+    },
+    "ThirdParty/RuntimeSources/Extrans/mosaic.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/mosaic.h",
+      "sha256": "6adcabb1c1d55956a1bc67e82a00cd997cea0d023af988df3f6c268c2213e6aa"
+    },
+    "ThirdParty/RuntimeSources/Extrans/ripple.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/ripple.cpp",
+      "sha256": "86ff4a7537c668aa05da0f287b65fd31c3dd0db3595914a53e37832ef6594b28"
+    },
+    "ThirdParty/RuntimeSources/Extrans/ripple.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/ripple.h",
+      "sha256": "178b86f7300deab52426cd24da6da730094d59a59922cab2da5bc42b5847c2c5"
+    },
+    "ThirdParty/RuntimeSources/Extrans/rotatebase.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/rotatebase.cpp",
+      "sha256": "45ae64aeb632b4ae7c5ab764979abafea1a69297252e626bd2d0ef9943b50a27"
+    },
+    "ThirdParty/RuntimeSources/Extrans/rotatebase.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/rotatebase.h",
+      "sha256": "e58987b23a247b0ec4d0432bf81f04c4c4aa9a9ec86d62839536127376657591"
+    },
+    "ThirdParty/RuntimeSources/Extrans/rotatetrans.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/rotatetrans.cpp",
+      "sha256": "0031d59284cf8ce89fc12a033fb56d4a913a3f083eef178c6fb5c8085a0d1c66"
+    },
+    "ThirdParty/RuntimeSources/Extrans/rotatetrans.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/rotatetrans.h",
+      "sha256": "d8cc60fcfd43596e8eedab195b1b0d85fe5312a4f354264221461be6f035ea3c"
+    },
+    "ThirdParty/RuntimeSources/Extrans/turn.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/turn.cpp",
+      "sha256": "c5811df64a915cb07e1452a1044384c58b2eed6525259b994fcfb26bc8a6cef7"
+    },
+    "ThirdParty/RuntimeSources/Extrans/turn.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/turn.h",
+      "sha256": "9b85424353bb4cd5e1abbe04a515ee28dded138a845e6ba6c38726343a8bf1d4"
+    },
+    "ThirdParty/RuntimeSources/Extrans/turntrans_table.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/turntrans_table.cpp",
+      "sha256": "7c263a61a8561c2f2c48a5a3c5ea98feaf8e8435c016bab9f67393bce9be9215"
+    },
+    "ThirdParty/RuntimeSources/Extrans/turntrans_table.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/turntrans_table.h",
+      "sha256": "10ff86f301cc76784d9cd0b3280dc9ddda487f1bdb774e87070f707087697c7c"
+    },
+    "ThirdParty/RuntimeSources/Extrans/wave.cpp": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/wave.cpp",
+      "sha256": "e76d8c30a90771f86d8f10c2b09e085f7f1925c8c1caceb077ddf3bec9d393ee"
+    },
+    "ThirdParty/RuntimeSources/Extrans/wave.h": {
+      "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/wave.h",
+      "sha256": "b6a82af558f94dcb150dc9663127e7a9378adeafa00d793b6b4d3a0e721cc6ed"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/KAGParser.cpp": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/KAGParser.cpp",
+      "sha256": "168836b012c76279f7f503642ddb0580ddd7bb53866f6347ef121fe3c34f9f8a"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/KAGParser.h": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/KAGParser.h",
+      "sha256": "34b856c031f36ed383a55bab0767f8bead2248d6045b515cf90db91157c81ec7"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/KAGParserEx.cpp": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/KAGParserEx.cpp",
+      "sha256": "42bc3465bcc4d12007e4d25c2b16737b3f8f3d148b78e53bb094b2711cdeb1cb"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/KAGParserEx.hpp": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/KAGParserEx.hpp",
+      "sha256": "c0b5b93af6d84c561d21007e9c1fc91ccbf8fa7d182cd1aabcb5a3a5af93ec78"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/Main.cpp": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/Main.cpp",
+      "sha256": "9f44248c06b5a86ce8b2be648848aa5a739a64225bb374d7cb8a1f6e1e9ff634"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/src/tjsHashSearch.h": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/src/tjsHashSearch.h",
+      "sha256": "3e0556d4647a3fbbd85d06e7d8514a4616384a261ea0128b0f03f78cf0d58fee"
+    },
+    "ThirdParty/RuntimeSources/KAGParserExb/readme.txt": {
+      "url": "https://raw.githubusercontent.com/sakano/krkr_archives/219902b50d897d31845bf1b88f7d0f884ba68df1/kagex_plugin/KAGParserExb/readme.txt",
+      "sha256": "cd7ced34bea4b0922ac6a6cfa2f44f8ce37c938f041dd0889e491ae58d0bce5a"
+    },
+    "ThirdParty/RuntimeSources/NotoCJK/NotoSansCJKjp-Regular.otf": {
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/Sans/OTF/Japanese/NotoSansCJKjp-Regular.otf",
+      "sha256": "68a3fc98800b2a27b371f2fb79991daf3633bd89309d4ffaa6946fd587f375b5"
+    },
+    "ThirdParty/RuntimeSources/NotoCJK/LICENSE": {
+      "url": "https://raw.githubusercontent.com/notofonts/noto-cjk/523d033d6cb47f4a80c58a35753646f5c3608a78/LICENSE",
+      "sha256": "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2"
+    },
+    "ThirdParty/RuntimeSources/KAGParserEx/KAGParser.cpp": {
+      "url": "https://raw.githubusercontent.com/wtnbgo/KAGParserEx/b8c211432d5f47b5546bafb7af88e7526ee1d305/KAGParser.cpp",
+      "sha256": "0fe2d164c14b6de70f3ae30a3b47e901651d38214ec6d5e5c5bf1903e28d713d"
+    },
+    "ThirdParty/RuntimeSources/KAGParserEx/KAGParser.h": {
+      "url": "https://raw.githubusercontent.com/wtnbgo/KAGParserEx/b8c211432d5f47b5546bafb7af88e7526ee1d305/KAGParser.h",
+      "sha256": "9b6de258e2842b216f810476b7a077301227651b250341931a9e86ce7f79607f"
+    },
+    "ThirdParty/RuntimeSources/KAGParserEx/KAGParserEx.cpp": {
+      "url": "https://raw.githubusercontent.com/wtnbgo/KAGParserEx/b8c211432d5f47b5546bafb7af88e7526ee1d305/KAGParserEx.cpp",
+      "sha256": "64cb5d1eba8c05273f3b9141e66ab647b1b2ec5a6bca54dbb86af6844ca08b8a"
+    },
+    "ThirdParty/RuntimeSources/KAGParserEx/KAGParserEx.hpp": {
+      "url": "https://raw.githubusercontent.com/wtnbgo/KAGParserEx/b8c211432d5f47b5546bafb7af88e7526ee1d305/KAGParserEx.hpp",
+      "sha256": "a2b80b1dc77c391b54219d4a72488929d62730f30c391992d5cda9eaef53ddc4"
+    },
+    "ThirdParty/RuntimeSources/KAGParserEx/readme.txt": {
+      "url": "https://raw.githubusercontent.com/wtnbgo/KAGParserEx/b8c211432d5f47b5546bafb7af88e7526ee1d305/readme.txt",
+      "sha256": "d7df9167c5ba734339e478032e4ad41465a747745bd84c478691b6caf4116f33"
+    }
+  },
+  "extraRepositories": {
+    "ThirdParty/RuntimeSources/LibArchive": {
+      "repository": "https://github.com/libarchive/libarchive.git",
+      "revision": "03036ffa409a2aa1c5bbad35be2202641a040fda"
+    },
+    "ThirdParty/RuntimeSources/XZ": {
+      "repository": "https://github.com/tukaani-project/xz.git",
+      "revision": "d3e650e63c110e830fd5391e7f8b45df0b91d3da"
+    },
+    "ThirdParty/RuntimeSources/FFmpeg": {
+      "repository": "https://github.com/FFmpeg/FFmpeg.git",
+      "revision": "b591b1fc0f69af869a2462963b96ef8aeeb456b6"
+    },
+    "ThirdParty/RuntimeSources/AlphaMovie": {
+      "repository": "https://github.com/wamsoft/AlphaMovie.git",
+      "revision": "0a910880af86800b5c6efa09bc82582ca1c06f2a"
+    },
+    "ThirdParty/RuntimeSources/Krkr2": {
+      "repository": "https://github.com/2468785842/krkr2.git",
+      "revision": "7149e207a12209430f5d44ee7d2307f9e2fba6c7"
+    },
+    "ThirdParty/RuntimeSources/Spdlog": {
+      "repository": "https://github.com/gabime/spdlog.git",
+      "revision": "6fa36017cfd5731d617e1a934f0e5ea9c4445b13"
+    },
+    "ThirdParty/RuntimeSources/LayerExImage": {
+      "repository": "https://github.com/wamsoft/layerExImage.git",
+      "revision": "98c53ec33f5d99cea007eb5397fffd1321f34343"
+    },
+    "ThirdParty/RuntimeSources/LayerExSave": {
+      "repository": "https://github.com/wamsoft/layerExSave.git",
+      "revision": "e90b22779826acc20eb50fe4fb03280578e0bf01"
+    },
+    "ThirdParty/RuntimeSources/ExtNagano": {
+      "repository": "https://github.com/wamsoft/extNagano.git",
+      "revision": "4b403e2f684756c490975b9d1697289aa1f34240"
+    },
+    "ThirdParty/RuntimeSources/SaveStruct": {
+      "repository": "https://github.com/wamsoft/saveStruct.git",
+      "revision": "f03a81a46018d89d20d1e4614006fc502fd12d2c"
+    },
+    "ThirdParty/RuntimeSources/Vorbis": {
+      "repository": "https://github.com/xiph/vorbis.git",
+      "revision": "0657aee69dec8508a0011f47f3b69d7538e9d262"
+    },
+    "ThirdParty/RuntimeSources/Lz4": {
+      "repository": "https://github.com/lz4/lz4.git",
+      "revision": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0"
+    },
+    "ThirdParty/RuntimeSources/ShrinkCopy": {
+      "repository": "https://github.com/wamsoft/shrinkCopy.git",
+      "revision": "007fbba3b3531b476d6b97e7ee80553868f31b2d"
+    },
+    "ThirdParty/RuntimeSources/LayerExBTOA": {
+      "repository": "https://github.com/wamsoft/layerExBTOA.git",
+      "revision": "a57e7a25a9e079f95b93cf9768949e0f8789f685"
+    },
+    "ThirdParty/RuntimeSources/Krkr2Compat": {
+      "repository": "https://github.com/krkrz/Krkr2Compat.git",
+      "revision": "c89adf590b79fa7da2c540ccb0a99b0f60c068f5"
+    },
+    "ThirdParty/RuntimeSources/KrkrwNative": {
+      "repository": "https://github.com/CanglongCl/krkrw.git",
+      "revision": "e39711aa32556399c1632cac88a9bd2a7264d417"
+    }
+  },
+  "extraArchives": {
+    "ThirdParty/RuntimeSources/KaichoTrans.zip": {
+      "url": "https://keepcreating.g2.xrea.com/krkrplugins/KaichoTrans/KaichoTrans.zip",
+      "sha256": "11c47bd69bf7235d4238c2227fbd122dfadb42e1bf8ce76e84c4400edd66ba13",
+      "files": {
+        "KaichoTrans-0251/KaichoTrans.txt": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/KaichoTrans.txt",
+          "sha256": "fc7bc8ae9aca6fb9a6f54b0e1844db03fb410b09275ed10d1bd1b22f93bfddae"
+        },
+        "KaichoTrans-0251/src/blur.cpp": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/src/blur.cpp",
+          "sha256": "8d954ce890af8dd07f41e9ef1388f9e4c254f0da8eed417c5583ac31500b389f"
+        },
+        "KaichoTrans-0251/src/blur.h": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/src/blur.h",
+          "sha256": "363c544f84be2227d19f4343011b093305facbeb5930c5014ca85e5a2a58ff58"
+        },
+        "KaichoTrans-0251/src/dim.cpp": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/src/dim.cpp",
+          "sha256": "024962c0d8683d7d9585073ff9dc9f80924015dd2b0e6a839a01931fa44edfe8"
+        },
+        "KaichoTrans-0251/src/dim.h": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/src/dim.h",
+          "sha256": "ee2315f5fd5e1a20069587f4524f645a6b760039efe8dba317eb2ae6ef329c8a"
+        },
+        "KaichoTrans-0251/src/HowToBuild.txt": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/src/HowToBuild.txt",
+          "sha256": "4305a3906c9102d3801f39ad80b1383ccb6d3bd4e7b0ba1106bf9078c5fbc33b"
+        },
+        "KaichoTrans-0251/âëâCâZâôâX.txt": {
+          "path": "ThirdParty/RuntimeSources/KaichoTrans/âëâCâZâôâX.txt",
+          "sha256": "ce29690b5310e3be673258adfa5c35b20b4f9237cece65192ebb021f8fc39022"
+        }
+      }
+    },
+    "ThirdParty/RuntimeSources/ExtKAGParser.zip": {
+      "url": "https://keepcreating.g2.xrea.com/krkrplugins/ExtKAGParser/ExtKAGParser-0143.zip",
+      "sha256": "c379325129ebc8b70f063b7bb650d1c180e89a4b991f43fd66c86962fb9dbc46",
+      "files": {
+        "ExtKAGParser-0143/ExtKAGParser.txt": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/ExtKAGParser.txt",
+          "sha256": "ad0c9fcdeaa7c8ee72c3d03a2cb3603bec245490ecbb84717af567e9506fe55a"
+        },
+        "ExtKAGParser-0143/src/ExtKAGParser.h": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/ExtKAGParser.h",
+          "sha256": "89e2f8dc07772a581373fa748b4ab005784157353539978b538770f66cb7304a"
+        },
+        "ExtKAGParser-0143/src/KAGParser.cpp": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/KAGParser.cpp",
+          "sha256": "299a5dfdb147f558da937f4cda8f343dfa2e277174084408aae6946b4a12d6a2"
+        },
+        "ExtKAGParser-0143/src/KAGParser.h": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/KAGParser.h",
+          "sha256": "3c042f61c19acac1f87b2162b14867fcb82e864d53dd658f38f22b565ce7541c"
+        },
+        "ExtKAGParser-0143/src/TJSAry.cpp": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/TJSAry.cpp",
+          "sha256": "715a67804c648e53419d6e3319d6043c0023e889e815dd26edcdba701fc0a67e"
+        },
+        "ExtKAGParser-0143/src/TJSAry.h": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/TJSAry.h",
+          "sha256": "e80b7b09135464fb43145829ff0a47880e77f7cfbe548e87e8ed923da9636dae"
+        },
+        "ExtKAGParser-0143/src/TJSDic.cpp": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/TJSDic.cpp",
+          "sha256": "b0544538750c2e0afbf0729dd25e9d097a08d8717b8c6ffa17d3497b69d8654b"
+        },
+        "ExtKAGParser-0143/src/TJSDic.h": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/TJSDic.h",
+          "sha256": "fe42ce461b01ad3b80b9ea935b236773613605e9d2bfec147a81e79c592e5a27"
+        },
+        "ExtKAGParser-0143/src/tjsHashSearch.h": {
+          "path": "ThirdParty/RuntimeSources/ExtKAGParser/src/tjsHashSearch.h",
+          "sha256": "adad1a604d2cd2baf8f96c6c3f71c7423b986bf726b14ed8158d6b912c57d63f"
+        }
+      }
+    }
+  }
+}
