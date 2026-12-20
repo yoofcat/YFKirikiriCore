@@ -21,6 +21,7 @@ public:
 	void ApplyFont( const struct tTVPFont& font );
 	void GetTextExtent(tjs_char ch, tjs_int &w, tjs_int &h);
 	tjs_int GetAscentHeight();
+	tjs_int GetGlyphBaseline() override;
 	tTVPCharacterData* GetBitmap( const tTVPFontAndCharacterData & font, tjs_int aofsx, tjs_int aofsy );
 	void GetGlyphDrawRect( const ttstr & text, struct tTVPRect& area );
 	bool AddFont( const ttstr& storage, std::vector<tjs_string>* faces );

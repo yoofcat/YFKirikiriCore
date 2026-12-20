@@ -17,3 +17,5 @@ The package currently provides the native link product. KRPlayer keeps its host 
 The binary is produced from the locked native runtime sources and patches in KRPlayer. The exact source revisions and license index are included in THIRD_PARTY_LICENSE_INDEX.md and ThirdPartyNotices.txt.
 
 This repository contains a prebuilt binary package. Rebuilding or updating it must preserve the corresponding source and license obligations, including the FFmpeg LGPLv2.1 requirements.
+
+The font baseline fix in this build comes from [KRPlayer commit 287affe](https://github.com/fishercat-studio/krplayer/commit/287affe7a540cee4f317748e1a239c375976959d). Rebuild both slices with `python3 Scripts/build-native-runtime.py --sdks both` in that checkout.
