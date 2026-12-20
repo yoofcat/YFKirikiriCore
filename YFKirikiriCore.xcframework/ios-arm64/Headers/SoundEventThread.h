@@ -6,6 +6,7 @@
 #include "ThreadIntf.h"
 #include "NativeEventQueue.h"
 #include <vector>
+#include <atomic>
 
 //---------------------------------------------------------------------------
 // tTVPSoundEventThread : playing thread
@@ -96,6 +97,7 @@ class tTVPSoundBuffers {
 	tTVPSoundEventThread* EventThread;
 
 public:
+	std::atomic<bool> LabelsChanged{false};
 	inline tTJSCriticalSection& GetCriticalSection() { return BufferCS; }
 	inline std::vector<tTJSNI_QueueSoundBuffer *>::iterator Begin() { return Buffers.begin(); }
 	inline std::vector<tTJSNI_QueueSoundBuffer *>::iterator End() { return Buffers.end(); }

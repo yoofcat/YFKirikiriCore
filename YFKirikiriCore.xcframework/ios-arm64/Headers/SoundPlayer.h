@@ -12,6 +12,8 @@
 #define __SOUND_PLAYER_H__
 
 #include "WaveIntf.h"
+#include <atomic>
+#include <dispatch/dispatch.h>
 
 class tTJSNI_QueueSoundBuffer;
 class tTVPSoundSamplesBuffer;
@@ -24,9 +26,15 @@ class tTVPSoundPlayer {
 
 	bool Paused;
 	bool Playing;
-	bool BufferEnded;
+	bool BufferEnded = false;
+	// The player outlives both the voice and the decoder. A semaphore credit
+	// only wakes the worker; only Completed authorizes recycling a sample.
+	static_assert(ATOMIC_INT_LOCK_FREE == 2, "audio callback must not block");
+	std::atomic<unsigned> Completed{0};
+	dispatch_semaphore_t Wake = dispatch_semaphore_create(0);
 	tjs_int64 PlayStopPos;
 
+	unsigned CurrentSample(tjs_uint64 &position) const;
 	void CopyVisBuffer(tjs_int16 *dest, const tjs_uint8 *src, tjs_int numsamples, tjs_int channels);
 public:
 	tTVPSoundPlayer( tTJSNI_QueueSoundBuffer* owner );
@@ -35,10 +43,13 @@ public:
 	// サンプルバッファを追加する
 	void PushSamplesBuffer( tTVPSoundSamplesBuffer* buf );
 	static void StreamCallback( class iTVPAudioStream* stream, void* user ) {
-		tTVPSoundPlayer* player = reinterpret_cast<tTVPSoundPlayer*>(user);
-		player->Callback( stream );
+		auto player = static_cast<tTVPSoundPlayer*>(user);
+		player->Completed.fetch_add(1);
+		player->SignalDecoder();
 	}
-	void Callback( class iTVPAudioStream* stream );
+	void SignalDecoder() { dispatch_semaphore_signal(Wake); }
+	void WaitForCompletion() { dispatch_semaphore_wait(Wake, DISPATCH_TIME_FOREVER); }
+	tTVPSoundSamplesBuffer* TakeCompleted();
 	void CreateStream( class iTVPAudioDevice* device, tTVPWaveFormat& format, tjs_uint samplesCount );
 	void Start();
 	void Stop();
