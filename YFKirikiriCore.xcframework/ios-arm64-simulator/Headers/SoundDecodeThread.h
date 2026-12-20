@@ -12,16 +12,13 @@
 #define __SOUND_DECODE_THREAD_H__
 
 #include "ThreadIntf.h"
-#include <vector>
 
-class tTVPSoundSamplesBuffer;
 class tTJSNI_QueueSoundBuffer;
 class tTVPSoundDecodeThread : public tTVPThread
 {
 	tTJSNI_QueueSoundBuffer * Owner;
-	tTVPThreadEvent Event;
 	tTJSCriticalSection OneLoopCS;
-	std::vector<tTVPSoundSamplesBuffer*> Samples;
+	bool Running = false;
 	tjs_int64 DecodedSamples;
 
 public:
@@ -30,14 +27,10 @@ public:
 
 	void Execute(void);
 
-	// デコード中断を要求する(キューを空にする)
+	// Stop consuming completions and wait for in-flight decode work.
 	void Interrupt();
 	// デコード処理を開始する
 	void StartDecoding( tjs_int64 predecoded );
-	// サンプルバッファを追加する
-	void PushSamplesBuffer( tTVPSoundSamplesBuffer* buf );
-	// サンプルバッファキューを空にする
-	void ClearQueue();
 };
 
 

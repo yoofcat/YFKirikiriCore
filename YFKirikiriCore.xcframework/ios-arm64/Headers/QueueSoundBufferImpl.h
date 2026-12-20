@@ -64,6 +64,7 @@ class tTJSNI_QueueSoundBuffer : public tTJSNI_BaseWaveSoundBuffer
 
 	tTVPWaveDecoder * Decoder;
 	class tTVPSoundDecodeThread * Thread;
+	friend class tTVPSoundDecodeThread;
 	tTVPSoundPlayer Player;
 
 	tTVPWaveFormat InputFormat;
@@ -71,7 +72,7 @@ class tTJSNI_QueueSoundBuffer : public tTJSNI_BaseWaveSoundBuffer
 
 	std::vector<tTVPWaveLabel> LabelEventQueue;
 
-	bool BufferPlaying;	// decode threadが走って、queueに入れていってる状態
+	std::atomic<bool> BufferPlaying{false};	// decode threadが走って、queueに入れていってる状態
 	bool UseVisBuffer;
 
 	// double buffering
@@ -99,20 +100,20 @@ class tTJSNI_QueueSoundBuffer : public tTJSNI_BaseWaveSoundBuffer
 	void CreateSoundBuffer();
 	void ResetLastCheckedDecodePos();
 public:
-	bool ThreadCallbackEnabled;
+	std::atomic<bool> ThreadCallbackEnabled{false};
 
 	tTJSNI_QueueSoundBuffer();
 	tjs_error TJS_INTF_METHOD Construct(tjs_int numparams, tTJSVariant **param,
 		iTJSDispatch2 *tjs_obj);
 	void TJS_INTF_METHOD Invalidate();
 
+	void ShutdownForSystemExit();
 	void DestroySoundBuffer();
 	void ReleaseSoundBuffer( bool disableevent = true );
 
 	tTJSCriticalSection & GetBufferCS() { return BufferCS; }
 
 	void PushPlayStream( class tTVPSoundSamplesBuffer* buffer );
-	void ReleasePlayedSamples( class tTVPSoundSamplesBuffer* buffer, bool continued );
 
 	tjs_int FireLabelEventsAndGetNearestLabelEventStep(tjs_int64 tick);
 	tjs_int GetNearestEventStep();
