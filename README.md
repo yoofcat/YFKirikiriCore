@@ -19,3 +19,5 @@ The binary is produced from the locked native runtime sources and patches in KRP
 This repository contains a prebuilt binary package. Rebuilding or updating it must preserve the corresponding source and license obligations, including the FFmpeg LGPLv2.1 requirements.
 
 The font baseline fix in this build comes from [KRPlayer commit 287affe](https://github.com/fishercat-studio/krplayer/commit/287affe7a540cee4f317748e1a239c375976959d). Rebuild both slices with `python3 Scripts/build-native-runtime.py --sdks both` in that checkout.
+
+The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 8e4ee2b](https://github.com/yoofcat/krplayer/commit/8e4ee2b50d1c2163f5606b15ac41893ce7e36c80). Both slices were rebuilt from that checkout with the locked sources.
