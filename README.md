@@ -23,7 +23,8 @@ The font baseline fix in this build comes from [KRPlayer commit 287affe](https:/
 The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 269e3ee](https://github.com/yoofcat/krplayer/commit/269e3ee3a46122cc880273962da251874f3962cd). Both slices were rebuilt from that checkout with the locked sources.
 
 The WaveSoundBuffer callback fix comes from [KRPlayer commit 3fabd0a](https://github.com/yoofcat/krplayer/commit/3fabd0a9da1d093655002c159126956eddf13f83).
-Both slices use the locked sources and patches from that checkout. Rebuild with
+Both slices include the Layer construction fix from FIS-172. Use the combined
+[KRPlayer sources](https://github.com/yoofcat/krplayer/commit/85833e7ca6312410ad1e9ef55300ded4347e142e) and rebuild with
 `python3 Scripts/build-native-runtime.py --sdks both` and copy the updated
 `QueueSoundBufferImpl.h`, `SoundDecodeThread.h`, `SoundEventThread.h` and
 `SoundPlayer.h` from `Build/Native/Source/external/krkrz/sound` into each slice's Headers directory.
