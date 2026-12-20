@@ -20,4 +20,4 @@ This repository contains a prebuilt binary package. Rebuilding or updating it mu
 
 The font baseline fix in this build comes from [KRPlayer commit 287affe](https://github.com/fishercat-studio/krplayer/commit/287affe7a540cee4f317748e1a239c375976959d). Rebuild both slices with `python3 Scripts/build-native-runtime.py --sdks both` in that checkout.
 
-The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 65425de](https://github.com/yoofcat/krplayer/commit/65425de7aaca4a1bf7cdbaba1c336c17416500e6). Both slices were rebuilt from that checkout with the locked sources.
+The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 269e3ee](https://github.com/yoofcat/krplayer/commit/269e3ee3a46122cc880273962da251874f3962cd). Both slices were rebuilt from that checkout with the locked sources.
