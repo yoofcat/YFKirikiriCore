@@ -115,13 +115,15 @@ class tFreeTypeFace
 	static inline tjs_int FT_PosToInt( tjs_int x ) { return (((x) + (1 << 5)) >> 6); }
 
 private:
+	static tjs_int GetDesignAscender(FT_Face face);
+
 	void GetUnderline( tjs_int& pos, tjs_int& thickness, tjs_int index ) const {
 		FT_Face face = Faces[index]->FTFace;
 		tjs_int ppem = face->size->metrics.y_ppem;
 		tjs_int upe = face->units_per_EM;
 		tjs_int liney = 0; //下線の位置
 		tjs_int height = FT_PosToInt( face->size->metrics.height );
-		liney = ((face->ascender - face->underline_position) * ppem) / upe;
+		liney = ((GetDesignAscender(face) - face->underline_position) * ppem) / upe;
 		thickness = (face->underline_thickness * ppem) / upe;
 		if( thickness < 1 ) thickness = 1;
 		if( liney > height ) {
@@ -135,7 +137,7 @@ private:
 		tjs_int upe = face->units_per_EM;
 		thickness = face->underline_thickness * ppem / upe;
 		if( thickness < 1 ) thickness = 1;
-		pos = face->ascender * 7 * ppem / (10 * upe);
+		pos = GetDesignAscender(face) * 7 * ppem / (10 * upe);
 	}
 
 public:
@@ -174,6 +176,12 @@ public:
 		tjs_int upe = face->units_per_EM;
 		return face->ascender * ppem / upe;
 	}
+	// Keep line layout metrics separate from the baseline used for glyph ink.
+	tjs_int GetGlyphBaseline(tjs_int index = 0) const {
+		FT_Face face = Faces[index]->FTFace;
+		return GetDesignAscender(face) * face->size->metrics.y_ppem / face->units_per_EM;
+	}
+
 	tTVPCharacterData * GetGlyphFromCharcode(tjs_char code);
 	bool GetGlyphRectFromCharcode(struct tTVPRect& rt, tjs_char code, tjs_int& advancex, tjs_int& advancey );
 	bool GetGlyphSizeFromCharcode(tjs_char code, tGlyphMetrics & metrics);
