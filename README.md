@@ -21,3 +21,5 @@ This repository contains a prebuilt binary package. Rebuilding or updating it mu
 The font baseline fix in this build comes from [KRPlayer commit 287affe](https://github.com/fishercat-studio/krplayer/commit/287affe7a540cee4f317748e1a239c375976959d). Rebuild both slices with `python3 Scripts/build-native-runtime.py --sdks both` in that checkout.
 
 The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 269e3ee](https://github.com/yoofcat/krplayer/commit/269e3ee3a46122cc880273962da251874f3962cd). Both slices were rebuilt from that checkout with the locked sources.
+
+FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both slices are built with `python3 Scripts/build-native-runtime.py --sdks both` from [KRPlayer 3b82cbb](https://github.com/fishercat-studio/krplayer/commit/3b82cbbdf619d832c59332a110a1bc0c99eea469).

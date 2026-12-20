@@ -2,6 +2,13 @@ KRPlayer native runtime third-party notices
 Sources and revisions: ThirdParty/runtime-sources.lock.json
 
 
+===== General Purpose FFT (Fast Fourier/Cosine/Sine Transform) Package =====
+Copyright Takuya OOURA, 1996-2001
+https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html
+Single-precision fftsg.c from krkrz/fftgraph cc73ac6e0e06bb2e5c37759a6bf147db5c9c179c.
+
+You may use, copy, modify and distribute this code for any purpose (include commercial use) and without fee. Please refer to this package when you modify this code.
+
 ===== LICENSE =====
 Copyright (C) Kirikiri SDL2 Developers
 
