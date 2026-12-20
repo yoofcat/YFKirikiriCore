@@ -34,3 +34,8 @@ Both arm64 archives were updated incrementally from 5d37ad9 using the Release
 CMake target for AlphaMovieModule.cpp. All other archive members are unchanged.
 To rebuild from source, run `python3 Scripts/build-native-runtime.py --sdks both`
 at that commit.
+
+The Motion D3D alpha composition and TVPGL span blending update comes from
+[KRPlayer 64b4abc](https://github.com/yoofcat/krplayer/commit/64b4abc069dea963033a434966bbeb76093c3855).
+Both arm64 archives include the AlphaMovie subclass binding update. Rebuild
+with `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
