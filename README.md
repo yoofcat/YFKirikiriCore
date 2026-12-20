@@ -39,3 +39,9 @@ The Motion D3D alpha composition and TVPGL span blending update comes from
 [KRPlayer 64b4abc](https://github.com/yoofcat/krplayer/commit/64b4abc069dea963033a434966bbeb76093c3855).
 Both arm64 archives include the AlphaMovie subclass binding update. Rebuild
 with `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+
+FIS-192 adds the host callback `kr_host_after_startup` after normal startup
+script completion. Both arm64 slices use the [KRPlayer sources and patch](https://github.com/yoofcat/krplayer/commit/b9a9902392e6642f5af72dcdbf3e4435f80a0daa).
+Only `ScriptMgnIntf.cpp.o` was recompiled for each SDK against the previous
+2f03bb3 package. Use the matching host bridge. For a full rebuild run
+`python3 Scripts/build-native-runtime.py --sdks both` in that checkout.
