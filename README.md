@@ -28,3 +28,9 @@ Both slices include the Layer construction fix from FIS-172. Use the combined
 `python3 Scripts/build-native-runtime.py --sdks both` and copy the updated
 `QueueSoundBufferImpl.h`, `SoundDecodeThread.h`, `SoundEventThread.h` and
 `SoundPlayer.h` from `Build/Native/Source/external/krkrz/sound` into each slice's Headers directory.
+
+The AlphaMovie subclass binding update comes from [KRPlayer 37268be](https://github.com/yoofcat/krplayer/commit/37268be03ab5a82306c5ac2e1d510e5998bcd3af).
+Both arm64 archives were updated incrementally from 5d37ad9 using the Release
+CMake target for AlphaMovieModule.cpp. All other archive members are unchanged.
+To rebuild from source, run `python3 Scripts/build-native-runtime.py --sdks both`
+at that commit.
