@@ -65,6 +65,6 @@ from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`
 FIS-198 restores ordinary mobile Window dimensions when the BGRA host
 bypasses the SDL renderer. Both arm64 archives replace only
 `SDLApplication.cpp.o` from the Release target built with Xcode 27.3 from
-[KRPlayer a30a195](https://github.com/yoofcat/krplayer/commit/a30a1950f826ed6e93ec88292ab4649bacd60712).
-All other object members match d7aab55 byte for byte. For a full rebuild,
+[KRPlayer e19db1c](https://github.com/yoofcat/krplayer/commit/e19db1c49e43c0656582ff9ef7326fb54b483ccd).
+All other object members match 9e272ef byte for byte. For a full rebuild,
 run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
