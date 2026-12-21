@@ -89,3 +89,7 @@ LoadJXR.cpp.o using Xcode 27.3 Release flags. All other object members match
 `python3 Scripts/build-native-runtime.py --sdks both` at
 [KRPlayer ad5b9df5f20d62539314ca2f78c9fedf7c46ca85](https://github.com/yoofcat/krplayer/commit/ad5b9df5f20d62539314ca2f78c9fedf7c46ca85).
 The host must supply kr_host_decode_picture and kr_host_picture_header.
+
+GraphicLoadTypes.h exports the callback types and load mode from the
+first marked interface section of external/krkrz/visual/GraphicsLoaderIntf.h.
+This keeps SDL storage internals out of Objective-C++ host builds.
