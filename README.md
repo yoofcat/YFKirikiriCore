@@ -73,3 +73,10 @@ bypasses the SDL renderer. Both arm64 archives replace only
 [KRPlayer e19db1c](https://github.com/yoofcat/krplayer/commit/e19db1c49e43c0656582ff9ef7326fb54b483ccd).
 All other object members match 01a30a9 byte for byte. For a full rebuild,
 run `python3 Scripts/build-native-runtime.py --sdks both` at KRPlayer 7eb4b96648893b5d9fc9bc53ab1849b018e54c10.
+
+FIS-203 recovers terminal XP3 info capacities using the enclosing File and
+a complete UTF-16 name. Both arm64 archives replace only
+`XP3Archive.cpp.o` from the Xcode 27.3 Release target built from
+[KRPlayer ea3813f](https://github.com/yoofcat/krplayer/commit/ea3813f3bb71a3d7eaa47a6d32bbffb2ec2d4126).
+All other object members match 6cdafe2 byte for byte. For a full rebuild
+run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
