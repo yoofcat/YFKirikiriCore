@@ -64,5 +64,5 @@ from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`
 
 FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects
 its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both arm64
-archives were rebuilt from the combined [KRPlayer 257664b](https://github.com/yoofcat/krplayer/commit/257664bc9856a5f991283c6cf2ca8a0b5381b826)
+archives were rebuilt from the combined [KRPlayer 436fffd](https://github.com/yoofcat/krplayer/commit/436fffd98165bca86325764c503bd527bf7788b6)
 with `python3 Scripts/build-native-runtime.py --sdks both`.
