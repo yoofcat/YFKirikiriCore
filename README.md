@@ -80,3 +80,12 @@ a complete UTF-16 name. Both arm64 archives replace only
 [KRPlayer ea3813f](https://github.com/yoofcat/krplayer/commit/ea3813f3bb71a3d7eaa47a6d32bbffb2ec2d4126).
 All other object members match 6cdafe2 byte for byte. For a full rebuild
 run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+
+FIS-209 routes image loads, including worker loads, by signature and enables
+24-bit RGB and 32-bit RGBA JPEG XR. Both arm64 archives replace only
+GraphicsLoaderIntf.cpp.o, GraphicsLoadThread.cpp.o, LoadPNG.cpp.o and
+LoadJXR.cpp.o using Xcode 27.3 Release flags. All other object members match
+6e92e28 byte for byte. Rebuild both slices with
+`python3 Scripts/build-native-runtime.py --sdks both` at
+[KRPlayer ad5b9df5f20d62539314ca2f78c9fedf7c46ca85](https://github.com/yoofcat/krplayer/commit/ad5b9df5f20d62539314ca2f78c9fedf7c46ca85).
+The host must supply kr_host_decode_picture and kr_host_picture_header.
