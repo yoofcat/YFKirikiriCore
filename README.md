@@ -47,3 +47,11 @@ flags for FontSystem, FreeType, FreeTypeFontRasterizer, LayerBitmapImpl and
 SDLApplication. All other archive members were verified byte-for-byte. To rebuild
 from that source, run `python3 Scripts/build-native-runtime.py --sdks both` and
 include the updated FreeTypeFontRasterizer.h in both slices.
+
+FIS-192 adds the host callback `kr_host_after_startup` on normal startup
+script completion. Both arm64 slices retain the font changes from ad58124
+and replace only `ScriptMgnIntf.cpp.o` with the corresponding object from
+c2af1fc, built from the [KRPlayer startup patch](https://github.com/yoofcat/krplayer/commit/b9a9902392e6642f5af72dcdbf3e4435f80a0daa).
+Use the matching host bridge. For a full rebuild run
+`python3 Scripts/build-native-runtime.py --sdks both` on the combined
+[KRPlayer PR 133](https://github.com/yoofcat/krplayer/pull/133) sources.
