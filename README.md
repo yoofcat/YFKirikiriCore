@@ -85,3 +85,5 @@ FIS-197 shares XP3 validation between the engine and a read-only file
 descriptor probe. Both arm64 archives replace XP3Archive.cpp.o and ship the
 corresponding patched header. Rebuild with python3 Scripts/build-native-runtime.py
 --sdks both from [KRPlayer a1d7b5e92566becdb1c7266ae3d67007d3138b10](https://github.com/yoofcat/krplayer/commit/a1d7b5e92566becdb1c7266ae3d67007d3138b10).
+
+FIS-213 updates WindowExModule, EventImpl, SDLApplication and WindowImpl in both arm64 archives. Rebuild from [KRPlayer 6279f0c4d2a7566c960ce9678f154ee325442702](https://github.com/fishercat-studio/krplayer/commit/6279f0c4d2a7566c960ce9678f154ee325442702) with `python3 Scripts/build-native-runtime.py --sdks both`.
