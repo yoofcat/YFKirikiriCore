@@ -62,9 +62,14 @@ API. Both arm64 archives use the Release LayerTiles.cpp.o built from
 All other object members match b8286d5 byte for byte. To rebuild both slices
 from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`.
 
+FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects
+its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both arm64
+archives were rebuilt from the combined [KRPlayer 436fffd](https://github.com/yoofcat/krplayer/commit/436fffd98165bca86325764c503bd527bf7788b6)
+with `python3 Scripts/build-native-runtime.py --sdks both`.
+
 FIS-198 restores ordinary mobile Window dimensions when the BGRA host
 bypasses the SDL renderer. Both arm64 archives replace only
 `SDLApplication.cpp.o` from the Release target built with Xcode 27.3 from
 [KRPlayer e19db1c](https://github.com/yoofcat/krplayer/commit/e19db1c49e43c0656582ff9ef7326fb54b483ccd).
-All other object members match 9e272ef byte for byte. For a full rebuild,
-run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+All other object members match 01a30a9 byte for byte. For a full rebuild,
+run `python3 Scripts/build-native-runtime.py --sdks both` at KRPlayer 7eb4b96648893b5d9fc9bc53ab1849b018e54c10.

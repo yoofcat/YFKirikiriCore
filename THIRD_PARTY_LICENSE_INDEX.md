@@ -2,6 +2,7 @@
 
 以下文件位于已校验的固定源码目录；构建和分发时保留各文件的完整授权文本。
 
+- FFTGraph/fftsg.c：Takuya OOURA, 1996–2001，[General Purpose FFT Package](https://www.kurims.kyoto-u.ac.jp/~ooura/fft.html)，取自 krkrz/fftgraph cc73ac6e0e06 的单精度版本，仅引入变换库。授权文本见 App 声明。
 - `.`：`LICENSE`, `README.en_US.md`, `README.md`
 - `external/FAudio`：`external/FAudio/LICENSE`, `external/FAudio/README`
 - `external/SDL`：`external/SDL/LICENSE.txt`, `external/SDL/README-SDL.txt`, `external/SDL/README.md`
