@@ -61,3 +61,8 @@ API. Both arm64 archives use the Release LayerTiles.cpp.o built from
 [KRPlayer a11e0ec](https://github.com/yoofcat/krplayer/commit/a11e0ec2f0b3330e51bf06b3509d8569ed0a9d90).
 All other object members match b8286d5 byte for byte. To rebuild both slices
 from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`.
+
+FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects
+its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both arm64
+archives were rebuilt from the combined [KRPlayer 436fffd](https://github.com/yoofcat/krplayer/commit/436fffd98165bca86325764c503bd527bf7788b6)
+with `python3 Scripts/build-native-runtime.py --sdks both`.

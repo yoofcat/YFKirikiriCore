@@ -30,6 +30,10 @@
     "external/krkrz/external/glm"
   ],
   "extraSources": {
+    "ThirdParty/RuntimeSources/FFTGraph/fftsg.c": {
+      "url": "https://raw.githubusercontent.com/krkrz/fftgraph/cc73ac6e0e06bb2e5c37759a6bf147db5c9c179c/fftsg.c",
+      "sha256": "19cc8d73f311ea820f8868d8a2feb4bdb8014aac0e77e4c083cc8a7888f1cc6c"
+    },
     "ThirdParty/RuntimeSources/boost_1_85_0.tar.bz2": {
       "url": "https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2",
       "sha256": "7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617"
