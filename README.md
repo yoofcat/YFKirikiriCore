@@ -55,3 +55,9 @@ c2af1fc, built from the [KRPlayer startup patch](https://github.com/yoofcat/krpl
 Use the matching host bridge. For a full rebuild run
 `python3 Scripts/build-native-runtime.py --sdks both` on the combined
 [KRPlayer PR 133](https://github.com/yoofcat/krplayer/pull/133) sources.
+
+FIS-138 adds PackinOne's nested slice loader while retaining the standalone
+API. Both arm64 archives use the Release LayerTiles.cpp.o built from
+[KRPlayer a11e0ec](https://github.com/yoofcat/krplayer/commit/a11e0ec2f0b3330e51bf06b3509d8569ed0a9d90).
+All other object members match b8286d5 byte for byte. To rebuild both slices
+from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`.
