@@ -22,4 +22,47 @@ The font baseline fix in this build comes from [KRPlayer commit 287affe](https:/
 
 The windowEx monitor enumeration fix in this build comes from [KRPlayer commit 269e3ee](https://github.com/yoofcat/krplayer/commit/269e3ee3a46122cc880273962da251874f3962cd). Both slices were rebuilt from that checkout with the locked sources.
 
-FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both slices are built with `python3 Scripts/build-native-runtime.py --sdks both` from [KRPlayer 3b82cbb](https://github.com/fishercat-studio/krplayer/commit/3b82cbbdf619d832c59332a110a1bc0c99eea469).
+The WaveSoundBuffer callback fix comes from [KRPlayer commit 3fabd0a](https://github.com/yoofcat/krplayer/commit/3fabd0a9da1d093655002c159126956eddf13f83).
+Both slices include the Layer construction fix from FIS-172. Use the combined
+[KRPlayer sources](https://github.com/yoofcat/krplayer/commit/85833e7ca6312410ad1e9ef55300ded4347e142e) and rebuild with
+`python3 Scripts/build-native-runtime.py --sdks both` and copy the updated
+`QueueSoundBufferImpl.h`, `SoundDecodeThread.h`, `SoundEventThread.h` and
+`SoundPlayer.h` from `Build/Native/Source/external/krkrz/sound` into each slice's Headers directory.
+
+The AlphaMovie subclass binding update comes from [KRPlayer 37268be](https://github.com/yoofcat/krplayer/commit/37268be03ab5a82306c5ac2e1d510e5998bcd3af).
+Both arm64 archives were updated incrementally from 5d37ad9 using the Release
+CMake target for AlphaMovieModule.cpp. All other archive members are unchanged.
+To rebuild from source, run `python3 Scripts/build-native-runtime.py --sdks both`
+at that commit.
+
+The Motion D3D alpha composition and TVPGL span blending update comes from
+[KRPlayer 64b4abc](https://github.com/yoofcat/krplayer/commit/64b4abc069dea963033a434966bbeb76093c3855).
+Both arm64 archives include the AlphaMovie subclass binding update. Rebuild
+with `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+
+The FIS-188 game font lookup and fallback changes come from
+[KRPlayer feea767](https://github.com/yoofcat/krplayer/commit/feea7676be03f3c49336a47b09d390afce329b18).
+Both arm64 slices were built incrementally from 2f03bb3 with the Release CMake
+flags for FontSystem, FreeType, FreeTypeFontRasterizer, LayerBitmapImpl and
+SDLApplication. All other archive members were verified byte-for-byte. To rebuild
+from that source, run `python3 Scripts/build-native-runtime.py --sdks both` and
+include the updated FreeTypeFontRasterizer.h in both slices.
+
+FIS-192 adds the host callback `kr_host_after_startup` on normal startup
+script completion. Both arm64 slices retain the font changes from ad58124
+and replace only `ScriptMgnIntf.cpp.o` with the corresponding object from
+c2af1fc, built from the [KRPlayer startup patch](https://github.com/yoofcat/krplayer/commit/b9a9902392e6642f5af72dcdbf3e4435f80a0daa).
+Use the matching host bridge. For a full rebuild run
+`python3 Scripts/build-native-runtime.py --sdks both` on the combined
+[KRPlayer PR 133](https://github.com/yoofcat/krplayer/pull/133) sources.
+
+FIS-138 adds PackinOne's nested slice loader while retaining the standalone
+API. Both arm64 archives use the Release LayerTiles.cpp.o built from
+[KRPlayer a11e0ec](https://github.com/yoofcat/krplayer/commit/a11e0ec2f0b3330e51bf06b3509d8569ed0a9d90).
+All other object members match b8286d5 byte for byte. To rebuild both slices
+from the linked source run `python3 Scripts/build-native-runtime.py --sdks both`.
+
+FIS-176 aligns fftgraph with the original spectrum and peak behavior, corrects
+its invalidation rectangle and uses TVPFillMask for layerExBTOA. Both arm64
+archives were rebuilt from the combined [KRPlayer 257664b](https://github.com/yoofcat/krplayer/commit/257664bc9856a5f991283c6cf2ca8a0b5381b826)
+with `python3 Scripts/build-native-runtime.py --sdks both`.
