@@ -98,3 +98,9 @@ The host must supply kr_host_decode_picture and kr_host_picture_header.
 GraphicLoadTypes.h exports the callback types and load mode from the
 first marked interface section of external/krkrz/visual/GraphicsLoaderIntf.h.
 This keeps SDL storage internals out of Objective-C++ host builds.
+
+FIS-199 defers releasing removed member values in `tTJSCustomObject::DeleteByName`
+until the symbol slot is cleared and `Count` is decremented, preventing reentrant
+finalizers from crashing in `TJS_strcmp` or corrupting the hash table. Both arm64
+archives were rebuilt from [KRPlayer eb8d9c4](https://github.com/yoofcat/krplayer/commit/eb8d9c4)
+with `python3 Scripts/build-native-runtime.py --sdks both`.
