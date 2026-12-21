@@ -11,6 +11,8 @@ class FreeTypeFontRasterizer : public FontRasterizer {
 	class tFreeTypeFace* Face; //!< Faceオブジェクト
 	class tTVPNativeBaseBitmap * LastBitmap;
 	tTVPFont CurrentFont;
+	std::vector<tjs_string> AppliedFaces;
+	tjs_uint32 AppliedOptions = 0;
 
 public:
 	FreeTypeFontRasterizer();

@@ -39,3 +39,19 @@ The Motion D3D alpha composition and TVPGL span blending update comes from
 [KRPlayer 64b4abc](https://github.com/yoofcat/krplayer/commit/64b4abc069dea963033a434966bbeb76093c3855).
 Both arm64 archives include the AlphaMovie subclass binding update. Rebuild
 with `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+
+The FIS-188 game font lookup and fallback changes come from
+[KRPlayer feea767](https://github.com/yoofcat/krplayer/commit/feea7676be03f3c49336a47b09d390afce329b18).
+Both arm64 slices were built incrementally from 2f03bb3 with the Release CMake
+flags for FontSystem, FreeType, FreeTypeFontRasterizer, LayerBitmapImpl and
+SDLApplication. All other archive members were verified byte-for-byte. To rebuild
+from that source, run `python3 Scripts/build-native-runtime.py --sdks both` and
+include the updated FreeTypeFontRasterizer.h in both slices.
+
+FIS-192 adds the host callback `kr_host_after_startup` on normal startup
+script completion. Both arm64 slices retain the font changes from ad58124
+and replace only `ScriptMgnIntf.cpp.o` with the corresponding object from
+c2af1fc, built from the [KRPlayer startup patch](https://github.com/yoofcat/krplayer/commit/b9a9902392e6642f5af72dcdbf3e4435f80a0daa).
+Use the matching host bridge. For a full rebuild run
+`python3 Scripts/build-native-runtime.py --sdks both` on the combined
+[KRPlayer PR 133](https://github.com/yoofcat/krplayer/pull/133) sources.
