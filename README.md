@@ -76,7 +76,7 @@ run `python3 Scripts/build-native-runtime.py --sdks both` at KRPlayer 7eb4b96648
 
 FIS-203 recovers terminal XP3 info capacities using the enclosing File and
 a complete UTF-16 name. Both arm64 archives replace only
- from the Xcode 27.3 Release target built from
+`XP3Archive.cpp.o` from the Xcode 27.3 Release target built from
 [KRPlayer ea3813f](https://github.com/yoofcat/krplayer/commit/ea3813f3bb71a3d7eaa47a6d32bbffb2ec2d4126).
 All other object members match 6cdafe2 byte for byte. For a full rebuild
-run  at that commit.
+run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
