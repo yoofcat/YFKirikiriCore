@@ -80,3 +80,8 @@ a complete UTF-16 name. Both arm64 archives replace only
 [KRPlayer ea3813f](https://github.com/yoofcat/krplayer/commit/ea3813f3bb71a3d7eaa47a6d32bbffb2ec2d4126).
 All other object members match 6cdafe2 byte for byte. For a full rebuild
 run `python3 Scripts/build-native-runtime.py --sdks both` at that commit.
+
+FIS-197 shares XP3 validation between the engine and a read-only file
+descriptor probe. Both arm64 archives replace XP3Archive.cpp.o and ship the
+corresponding patched header. Rebuild with python3 Scripts/build-native-runtime.py
+--sdks both from [KRPlayer a1d7b5e92566becdb1c7266ae3d67007d3138b10](https://github.com/yoofcat/krplayer/commit/a1d7b5e92566becdb1c7266ae3d67007d3138b10).
