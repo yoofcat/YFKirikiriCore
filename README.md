@@ -104,3 +104,5 @@ until the symbol slot is cleared and `Count` is decremented, preventing reentran
 finalizers from crashing in `TJS_strcmp` or corrupting the hash table. Both arm64
 archives were rebuilt from [KRPlayer eb8d9c4](https://github.com/yoofcat/krplayer/commit/eb8d9c4)
 with `python3 Scripts/build-native-runtime.py --sdks both`.
+
+FIS-213 updates WindowExModule, EventImpl, SDLApplication and WindowImpl in both arm64 archives. Rebuild from [KRPlayer f54ecbdd544adc355a547c007afe27f9857808f4](https://github.com/fishercat-studio/krplayer/commit/f54ecbdd544adc355a547c007afe27f9857808f4) with `python3 Scripts/build-native-runtime.py --sdks both`.
