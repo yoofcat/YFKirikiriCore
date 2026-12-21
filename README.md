@@ -85,3 +85,16 @@ FIS-197 shares XP3 validation between the engine and a read-only file
 descriptor probe. Both arm64 archives replace XP3Archive.cpp.o and ship the
 corresponding patched header. Rebuild with python3 Scripts/build-native-runtime.py
 --sdks both from [KRPlayer a1d7b5e92566becdb1c7266ae3d67007d3138b10](https://github.com/yoofcat/krplayer/commit/a1d7b5e92566becdb1c7266ae3d67007d3138b10).
+
+FIS-209 routes image loads, including worker loads, by signature and enables
+24-bit RGB and 32-bit RGBA JPEG XR. Both arm64 archives replace only
+GraphicsLoaderIntf.cpp.o, GraphicsLoadThread.cpp.o, LoadPNG.cpp.o and
+LoadJXR.cpp.o using Xcode 27.3 Release flags. All other object members match
+16eaec1 byte for byte. Rebuild both slices with
+`python3 Scripts/build-native-runtime.py --sdks both` at
+[KRPlayer 2cdf43ba7fe22b8451244198d254d5e374bac0a7](https://github.com/yoofcat/krplayer/commit/2cdf43ba7fe22b8451244198d254d5e374bac0a7).
+The host must supply kr_host_decode_picture and kr_host_picture_header.
+
+GraphicLoadTypes.h exports the callback types and load mode from the
+first marked interface section of external/krkrz/visual/GraphicsLoaderIntf.h.
+This keeps SDL storage internals out of Objective-C++ host builds.
