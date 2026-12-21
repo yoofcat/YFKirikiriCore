@@ -14,6 +14,7 @@
 
 
 #include "StorageIntf.h"
+#include <memory>
 
 
 
@@ -77,6 +78,13 @@ TJS_EXP_FUNC_DEF(void, TVPSetXP3ArchiveExtractionFilter, (tTVPXP3ArchiveExtracti
 #define TVP_XP3_SEGM_ENCODE_ZLIB      1
 
 //---------------------------------------------------------------------------
+struct tTVPHostXP3Routing {
+    std::shared_ptr<void> Context;
+    bool Materialize = false;
+};
+using tTVPHostXP3ContentFilter = tTVPHostXP3Routing (*)(const ttstr &, const ttstr &, tjs_uint64);
+using tTVPHostXP3ExtractionFilter = void (*)(tTVPXP3ExtractionFilterInfo &, const ttstr &, const std::shared_ptr<void> &);
+extern void TVPSetHostXP3Filters(tTVPHostXP3ContentFilter, tTVPHostXP3ExtractionFilter);
 extern bool TVPIsXP3Archive(const ttstr &name); // check XP3 archive
 extern void TVPClearXP3SegmentCache(); // clear XP3 segment cache
 //---------------------------------------------------------------------------
@@ -89,9 +97,12 @@ struct tTVPXP3ArchiveSegment
 	bool IsCompressed; // is compressed ?
 };
 //---------------------------------------------------------------------------
+struct tTVPMemberSource;
 class tTVPXP3Archive : public tTVPArchive
 {
-	ttstr Name;
+    std::shared_ptr<tTVPMemberSource> Source;
+    ttstr CacheName;
+    ttstr Name;
 
 	struct tArchiveItem
 	{
@@ -110,7 +121,11 @@ class tTVPXP3Archive : public tTVPArchive
 
 	std::vector<tArchiveItem> ItemVector;
 public:
-	tTVPXP3Archive(const ttstr & name);
+	tTVPXP3Archive(const ttstr &name, tTVPArchive *outer = nullptr,
+        const ttstr &entry = ttstr(), const ttstr &identity = ttstr());
+    const ttstr &GetCacheName() const { return CacheName; }
+    void ReleaseHandle(tTJSBinaryStream *stream);
+    tTJSBinaryStream *OpenItem(tjs_uint idx, tjs_uint64 sourceID);
 	~tTVPXP3Archive();
 
 	tjs_uint GetCount() { return Count; }
@@ -122,12 +137,6 @@ public:
 
 	tTJSBinaryStream * CreateStreamByIndex(tjs_uint idx);
 
-private:
-	static bool FindChunk(const tjs_uint8 *data, const tjs_uint8 * name,
-		tjs_uint &start, tjs_uint &size);
-	static tjs_int16 ReadI16FromMem(const tjs_uint8 *mem);
-	static tjs_int32 ReadI32FromMem(const tjs_uint8 *mem);
-	static tjs_int64 ReadI64FromMem(const tjs_uint8 *mem);
 };
 //---------------------------------------------------------------------------
 
@@ -163,8 +172,12 @@ class tTVPXP3ArchiveStream : public tTJSBinaryStream
 	tTVPSegmentData *SegmentData; // uncompressed segment data
 
 	bool SegmentOpened;
+    std::shared_ptr<void> HostFilterContext;
+    tjs_uint64 RangeSource = 0;
+    friend class tTVPXP3Archive;
 
 public:
+    void SetHostFilterContext(std::shared_ptr<void> context) { HostFilterContext = std::move(context); }
 	tTVPXP3ArchiveStream(tTVPXP3Archive *owner, tjs_int storageindex,
 		std::vector<tTVPXP3ArchiveSegment> *segments, tTJSBinaryStream *stream,
 			tjs_uint64 orgsize);
