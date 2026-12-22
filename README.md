@@ -109,4 +109,10 @@ FIS-213 updates WindowExModule, EventImpl, SDLApplication and WindowImpl in both
 
 FIS-213 activation epoch guard prevents superseded outer `kr_windowex_host_active` calls from delivering stale `Window.onDeactivate` / `System.onDeactivate` notifications after a nested foreground transition inside `System.breathe()`. Both arm64 archives were rebuilt with `python3 Scripts/build-native-runtime.py --sdks both`.
 
-For FIS-217, both LayerIntf.h exports come from the patched krkrz tree in [KRPlayer 9674d5d](https://github.com/yoofcat/krplayer/tree/9674d5d). The static libraries are unchanged. Run KRPlayer's `Scripts/sync_layer_header.py` against this XCFramework when publishing either slice.
+FIS-216 bounds Motion tree expansion, updates game font handling and preserves
+Wave playback state across pause and seek. Rebuild both archives from
+[KRPlayer 0aecfa088077d0c251eaf63b55c7227439709273](https://github.com/yoofcat/krplayer/commit/0aecfa088077d0c251eaf63b55c7227439709273)
+with Verified krkrsdl2 and all required pinned submodules; no engine build performed.
+Verified native XCFramework cache. using the
+locked source cache. Copy  from the staged
+sources into both Headers directories to match the compiled Layer layout.
