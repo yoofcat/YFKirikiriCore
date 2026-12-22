@@ -111,7 +111,7 @@ FIS-213 activation epoch guard prevents superseded outer `kr_windowex_host_activ
 
 FIS-216 bounds Motion tree expansion, updates game font handling and preserves
 Wave playback state across pause and seek. Rebuild both archives from
-[KRPlayer 0aecfa088077d0c251eaf63b55c7227439709273](https://github.com/yoofcat/krplayer/commit/0aecfa088077d0c251eaf63b55c7227439709273)
+[KRPlayer 73234a6c635382b53fa1f59687cb574358602455](https://github.com/yoofcat/krplayer/commit/73234a6c635382b53fa1f59687cb574358602455)
 with `python3 Scripts/build-native-runtime.py --sdks both --offline` using the
 locked source cache. Copy `external/krkrz/visual/LayerIntf.h` from the staged
 sources into both Headers directories to match the compiled Layer layout.
