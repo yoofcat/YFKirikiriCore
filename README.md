@@ -122,23 +122,4 @@ Ordinary Motion sub-players now consume the current progress delta when the pare
 
 FIS-106 adds the post-mix audio callback in both arm64 archives. The host must supply `kr_host_output_mix`. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer 914770dc1fe265f2e70000c283c75ce978eca7c9](https://github.com/yoofcat/krplayer/commit/914770dc1fe265f2e70000c283c75ce978eca7c9).
 
-Both Motion queue dispatch slices and MotionBatch.h come from [KRPlayer 81a80fd5](https://github.com/yoofcat/krplayer/commit/81a80fd5f8e3ac7e446cd84efea5721ef4ddf752). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
-
-The mesh transform cache and completed canvas exchange come from [KRPlayer c47b8569](https://github.com/yoofcat/krplayer/commit/c47b85690da01c05a913abecc5dd19b4cb5cec70). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
-
-The optional window presentation sink and corresponding ABI come from [KRPlayer 3ad47f02](https://github.com/yoofcat/krplayer/commit/3ad47f0258a213776bce108da9dedadc7799639a). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
-
-The unrounded cell derivatives and corresponding ABI come from [KRPlayer 64803250](https://github.com/yoofcat/krplayer/commit/6480325067ef6235bd5c4a99cd7fb503ad647102). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
-
-The Motion layer ID allocator fix comes from [KRPlayer 4265357e](https://github.com/yoofcat/krplayer/commit/4265357e45c3ef4a8330659ffbf7342afd9235e3).
-Rebuild both arm64 libraries with `python3 Scripts/build-native-runtime.py --sdks both` at that revision. The public headers and ABI are unchanged.
-
-TextRender now restores the default font size on `%;` while keeping other styles.
-Build [KRPlayer 5891a456](https://github.com/yoofcat/krplayer/commit/5891a456f31490e96656d040cb90e2c28efd7f4a)
-with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
-arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
-with the corresponding built object using `ar -r`.
-
-PackinOne delegates bare names to krkrz and drops a missing registered image suffix only when the remaining name allows native extension lookup. Build [KRPlayer 37aa8fc5](https://github.com/yoofcat/krplayer/commit/37aa8fc53fe4317316f861612133aedf4b98bd8a) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each arm64 slice replace only `LayerTiles.cpp.o` in the archive at `4801cc9` using `ar -r`. Verify both Layer headers with `python3 Scripts/sync_layer_header.py`.
-
-Both arm64 archives restore weak PSB parent links, remove the Motion source cache self-reference, balance loaded bytecode ownership and invalidate remaining script instances at embedded shutdown. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` from [KRPlayer 29a3474c](https://github.com/yoofcat/krplayer/commit/29a3474c94ce0f788b36b215e75bd80c570e827e). Public headers and ABI are unchanged.
+FIS-154 adds inline story translation to both KAG parsers, including preservation of in-flight text when assigning parser state. Both arm64 archives include the FIS-106 output mix callback and were built from [KRPlayer 449028511a940e15a73bb0d254f19f11b3bc3b0e](https://github.com/yoofcat/krplayer/commit/449028511a940e15a73bb0d254f19f11b3bc3b0e) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.

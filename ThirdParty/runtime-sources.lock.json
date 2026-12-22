@@ -11,7 +11,6 @@
     "external/zlib": "cacf7f1d4e3d44d871b605da3b647f07d718623f"
   },
   "schemaVersion": 1,
-  "reference": "krkrw e39711aa3255; upstream sources only, no patches applied",
   "nestedSubmodules": {
     "external/krkrz": {
       "external/freetype": "09d514321424e5ddf30f3dc84a559efaa6c99415",
@@ -29,6 +28,18 @@
     "external/krkrz/external/baseclasses",
     "external/krkrz/external/glm"
   ],
+  "hostWaveEffects": {
+    "repository": "https://github.com/DrFlyingPig/krkr-ns.git",
+    "revision": "d4fd1aced2bd8160660491f25b2c1f9330430676",
+    "path": "krkrsdl2/src/plugins/waveeffects",
+    "license": "MIT",
+    "sha256": {
+      "WaveTypicalDsp.cpp": "a51e3492f2089481607f0eac6de79a369291d3e2a7b9f130287cabdb8d204be1",
+      "WaveBasicEffects.cpp": "51a23de4e55bd0af45972df7387b36326857fffaf00d0e32b9c9efdd50187180",
+      "WaveEffect.cpp": "8da273207f7ff0b1dc6c886a0b4ab50a0d06e2efb7cc0289d4050da9a65d5260",
+      "WaveEffect.h": "5a27f78d81aaf9da892dd8c1277c50202cbc5cdbbe9ffe9eb9ae4abaed2028a4"
+    }
+  },
   "extraSources": {
     "ThirdParty/RuntimeSources/FFTGraph/fftsg.c": {
       "url": "https://raw.githubusercontent.com/krkrz/fftgraph/cc73ac6e0e06bb2e5c37759a6bf147db5c9c179c/fftsg.c",
@@ -41,18 +52,6 @@
     "ThirdParty/RuntimeSources/SaveStructWriter/Writer.hpp": {
       "url": "https://raw.githubusercontent.com/wamsoft/json/331577f704d1d64c648646f2a4fdfd4b816f9387/Writer.hpp",
       "sha256": "62030d2c491534f67ebfcb1b4e457ead4018e6136d538e67cd4ab95a790a9d5a"
-    },
-    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.cpp": {
-      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/cpp/core/base/KAGParser.cpp",
-      "sha256": "81d3f40bf69c16413436b427e6530b96756d97852ffecec4e2811fc248952031"
-    },
-    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": {
-      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/cpp/core/base/KAGParser.h",
-      "sha256": "60575b085888bbb960d8c61195d18210ef515ffbb8717899b8260ee265c85c3e"
-    },
-    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": {
-      "url": "https://raw.githubusercontent.com/CanglongCl/krkrw/e39711aa32556399c1632cac88a9bd2a7264d417/reference/krkr2/LICENSE",
-      "sha256": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d"
     },
     "ThirdParty/RuntimeSources/Extrans/common.h": {
       "url": "https://raw.githubusercontent.com/krkrsdl2/SamplePlugin/d8c49d30815fbc45c8a2ded3d055ff7b7c659106/extrans/common.h",
@@ -232,9 +231,14 @@
       "repository": "https://github.com/krkrz/Krkr2Compat.git",
       "revision": "c89adf590b79fa7da2c540ccb0a99b0f60c068f5"
     },
-    "ThirdParty/RuntimeSources/KrkrwNative": {
-      "repository": "https://github.com/CanglongCl/krkrw.git",
-      "revision": "e39711aa32556399c1632cac88a9bd2a7264d417"
+    "ThirdParty/RuntimeSources/Blend2D": {
+      "repository": "https://github.com/blend2d/blend2d.git",
+      "revision": "d2027ebfd6aaf53b190b6b3b497425fc85f14251"
+    },
+    "ThirdParty/RuntimeSources/Krkr2Squirrel": {
+      "repository": "https://github.com/krkrz/krkr2.git",
+      "revision": "dec49af97e174d31059c3ccd7efc700ba3c6b788",
+      "sparsePath": "kirikiri2/trunk/kirikiri2/src/plugins/win32/squirrel"
     }
   },
   "extraArchives": {
@@ -314,5 +318,11 @@
         }
       }
     }
+  },
+  "localSources": {
+    "ThirdParty/RuntimeExtras/KAGParser/InlineText.h": "f2a43ae0f030b8d4459edff6d3a030731d46d7cbad7b6c89e405de28e9d3043f",
+    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.cpp": "958279af31b560ab43f6734e3eb3aa8fe4ab8201e7be65779cc5a512f714c5a2",
+    "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": "2f0b79b026ab9b90cef6b499d121b6a934e86319aec29638b29ca0cf0ac4afd0",
+    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d"
   }
 }
