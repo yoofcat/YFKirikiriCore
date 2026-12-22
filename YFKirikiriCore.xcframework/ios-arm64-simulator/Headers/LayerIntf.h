@@ -12,6 +12,7 @@
 #define LayerIntfH
 
 
+#include <memory>
 #include "tjsNative.h"
 #include "tvpfontstruc.h"
 #include "ComplexRect.h"
@@ -210,6 +211,8 @@ private:
 	//----------------------------------------------- interface to manager --
 private:
 	tTVPLayerManager *Manager;
+	// Identity only, never dereferenced. ActionOwner holds the constructor argument.
+	class iTVPLayerTreeOwner *PendingTreeOwner = nullptr;
 public:
 	tTVPLayerManager *GetManager() const { return Manager; }
 	class iTVPLayerTreeOwner * GetLayerTreeOwner() const;
@@ -422,7 +425,17 @@ private:
 	void DeallocateProvinceImage();
 	void AllocateDefaultImage();
 
+	std::unique_ptr<tTVPBaseBitmap> HostVideoFrame;
+	bool HasDrawableImage() const
+	{
+		return MainImage || HostVideoFrame || (InTransition && !TransWithChildren && DivisibleTransHandler);
+	}
+	bool IntersectHostVideoFrame(tTVPRect &area, const tTVPRect &rect) const;
+
 public:
+	void SetHostVideoFrame(const uint8_t *source, size_t stride, int width, int height);
+	void ClearHostVideoFrame();
+
 	void AssignImages(tTJSNI_BaseLayer *src); // assign image content
 
 	void AssignMainImage(tTVPBaseBitmap *bmp);
@@ -886,6 +899,8 @@ private:
 		tTVPRect &cr);
 	void CopySelfForRect(tTVPBaseBitmap *dest, tjs_int destx, tjs_int desty,
 		const tTVPRect &srcrect);
+	void CopyLayerFace(tTVPBaseBitmap *dest, tjs_int destx, tjs_int desty,
+		const tTVPRect &srcrect);
 	void CopySelf(tTVPBaseBitmap *dest, tjs_int destx, tjs_int desty,
 		const tTVPRect &r);
 	void EffectImage(tTVPBaseBitmap *dest, const tTVPRect & destrect);
@@ -932,6 +947,14 @@ private:
 
 	tTVPScanLineProviderForBaseBitmap * DestSLP; // destination scan line provider
 	tTVPScanLineProviderForBaseBitmap * SrcSLP; // source scan line provider
+
+	// A video can first become visible after the transition provider has fixed its bounds.
+	tTVPRect TransitionDestinationBounds, TransitionSourceBounds;
+	bool TransitionDestinationUsesLayerCoordinates = false;
+	bool TransitionSourceUsesLayerCoordinates = false;
+	std::unique_ptr<tTVPBaseBitmap> TransitionDestinationImage, TransitionSourceImage;
+	bool TransitionImagesDirty = false;
+	void PrepareTransitionImages();
 
 	bool TransCompEventPrevented; // whether "onTransitionCompleted" event is prevented
 

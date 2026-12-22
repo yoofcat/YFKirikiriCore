@@ -108,3 +108,5 @@ with `python3 Scripts/build-native-runtime.py --sdks both`.
 FIS-213 updates WindowExModule, EventImpl, SDLApplication and WindowImpl in both arm64 archives. Rebuild from [KRPlayer f54ecbdd544adc355a547c007afe27f9857808f4](https://github.com/fishercat-studio/krplayer/commit/f54ecbdd544adc355a547c007afe27f9857808f4) with `python3 Scripts/build-native-runtime.py --sdks both`.
 
 FIS-213 activation epoch guard prevents superseded outer `kr_windowex_host_active` calls from delivering stale `Window.onDeactivate` / `System.onDeactivate` notifications after a nested foreground transition inside `System.breathe()`. Both arm64 archives were rebuilt with `python3 Scripts/build-native-runtime.py --sdks both`.
+
+For FIS-217, both LayerIntf.h exports come from the patched krkrz tree in [KRPlayer 9674d5d](https://github.com/yoofcat/krplayer/tree/9674d5d). The static libraries are unchanged. Run KRPlayer's `Scripts/sync_layer_header.py` against this XCFramework when publishing either slice.
