@@ -117,3 +117,5 @@ Wave playback state across pause and seek. Rebuild both archives from
 with `python3 Scripts/build-native-runtime.py --sdks both --offline` using the
 locked source cache. Verify both exports with
 `python3 Scripts/sync_layer_header.py <path-to-YFKirikiriCore.xcframework>`.
+
+Ordinary Motion sub-players now consume the current progress delta when the parent is stopped. Both arm64 archives were rebuilt from [KRPlayer d15b1aab4f1e651482863581794b67e8ffc75b77](https://github.com/fishercat-studio/krplayer/commit/d15b1aab4f1e651482863581794b67e8ffc75b77) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. Both LayerIntf.h exports were verified with `python3 Scripts/sync_layer_header.py`.
