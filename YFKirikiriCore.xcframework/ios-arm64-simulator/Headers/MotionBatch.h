@@ -17,6 +17,7 @@ struct Triangle {
     double edge[3], dx[3], dy[3], u[3], v[3];
     bool topLeft[3];
     std::int64_t stepU, stepV;
+    double scaleU = 1, scaleV = 1;
 };
 // Optional synchronous copy for a window-only image, never the logical target.
 struct DisplaySink {

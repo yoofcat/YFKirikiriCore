@@ -127,3 +127,5 @@ Both Motion queue dispatch slices and MotionBatch.h come from [KRPlayer 81a80fd5
 The mesh transform cache and completed canvas exchange come from [KRPlayer c47b8569](https://github.com/yoofcat/krplayer/commit/c47b85690da01c05a913abecc5dd19b4cb5cec70). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
 
 The optional window presentation sink and corresponding ABI come from [KRPlayer 3ad47f02](https://github.com/yoofcat/krplayer/commit/3ad47f0258a213776bce108da9dedadc7799639a). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The unrounded cell derivatives and corresponding ABI come from [KRPlayer 64803250](https://github.com/yoofcat/krplayer/commit/6480325067ef6235bd5c4a99cd7fb503ad647102). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
