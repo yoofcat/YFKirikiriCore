@@ -129,3 +129,6 @@ The mesh transform cache and completed canvas exchange come from [KRPlayer c47b8
 The optional window presentation sink and corresponding ABI come from [KRPlayer 3ad47f02](https://github.com/yoofcat/krplayer/commit/3ad47f0258a213776bce108da9dedadc7799639a). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
 
 The unrounded cell derivatives and corresponding ABI come from [KRPlayer 64803250](https://github.com/yoofcat/krplayer/commit/6480325067ef6235bd5c4a99cd7fb503ad647102). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The Motion layer ID allocator fix comes from [KRPlayer 4265357e](https://github.com/yoofcat/krplayer/commit/4265357e45c3ef4a8330659ffbf7342afd9235e3).
+Rebuild both arm64 libraries with `python3 Scripts/build-native-runtime.py --sdks both` at that revision. The public headers and ABI are unchanged.
