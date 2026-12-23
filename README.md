@@ -121,3 +121,5 @@ locked source cache. Verify both exports with
 Ordinary Motion sub-players now consume the current progress delta when the parent is stopped. Both arm64 archives were rebuilt from [KRPlayer d15b1aab4f1e651482863581794b67e8ffc75b77](https://github.com/fishercat-studio/krplayer/commit/d15b1aab4f1e651482863581794b67e8ffc75b77) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. Both LayerIntf.h exports were verified with `python3 Scripts/sync_layer_header.py`.
 
 FIS-106 adds the post-mix audio callback in both arm64 archives. The host must supply `kr_host_output_mix`. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer 914770dc1fe265f2e70000c283c75ce978eca7c9](https://github.com/yoofcat/krplayer/commit/914770dc1fe265f2e70000c283c75ce978eca7c9).
+
+Both Motion queue dispatch slices and MotionBatch.h come from [KRPlayer 81a80fd5](https://github.com/yoofcat/krplayer/commit/81a80fd5f8e3ac7e446cd84efea5721ef4ddf752). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
