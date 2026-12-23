@@ -144,3 +144,5 @@ PackinOne delegates bare names to krkrz and drops a missing registered image suf
 Both arm64 archives restore weak PSB parent links, remove the Motion source cache self-reference, balance loaded bytecode ownership and invalidate remaining script instances at embedded shutdown. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` from [KRPlayer 29a3474c](https://github.com/yoofcat/krplayer/commit/29a3474c94ce0f788b36b215e75bd80c570e827e). Public headers and ABI are unchanged.
 
 FIS-154 adds inline translation to KAGParser and KAGParserEx. Both arm64 archives were rebuilt from [KRPlayer 5238cd83](https://github.com/yoofcat/krplayer/commit/5238cd83bb92b7a5d1b6062696d6366937b5f161) with `python3 Scripts/build-native-runtime.py --sdks both --offline`, including the Motion and TJS session lifetime fixes. The source lock matches that checkout.
+
+Both arm64 archives release cached WaveFlags and ncbind property accessors. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer d3a2371c](https://github.com/yoofcat/krplayer/commit/d3a2371cc9a491683d11fc6c2fcaa3810861906f). Public headers and ABI are unchanged.
