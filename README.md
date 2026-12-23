@@ -123,3 +123,5 @@ Ordinary Motion sub-players now consume the current progress delta when the pare
 FIS-106 adds the post-mix audio callback in both arm64 archives. The host must supply `kr_host_output_mix`. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer 914770dc1fe265f2e70000c283c75ce978eca7c9](https://github.com/yoofcat/krplayer/commit/914770dc1fe265f2e70000c283c75ce978eca7c9).
 
 Both Motion queue dispatch slices and MotionBatch.h come from [KRPlayer 81a80fd5](https://github.com/yoofcat/krplayer/commit/81a80fd5f8e3ac7e446cd84efea5721ef4ddf752). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The mesh transform cache and completed canvas exchange come from [KRPlayer c47b8569](https://github.com/yoofcat/krplayer/commit/c47b85690da01c05a913abecc5dd19b4cb5cec70). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
