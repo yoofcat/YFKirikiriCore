@@ -125,3 +125,5 @@ FIS-106 adds the post-mix audio callback in both arm64 archives. The host must s
 FIS-154 adds inline story translation to both KAG parsers, including preservation of in-flight text when assigning parser state. Both arm64 archives include the FIS-106 output mix callback and were built from [KRPlayer 449028511a940e15a73bb0d254f19f11b3bc3b0e](https://github.com/yoofcat/krplayer/commit/449028511a940e15a73bb0d254f19f11b3bc3b0e) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
 
 FIS-154 updates the host scheduler to v2 and tracks unchanged source suffixes through nested macro expansion in both KAG parsers. Both slices were rebuilt from [KRPlayer 5436eb8c2c99f7af75bef558460c44bfa8c71f5e](https://github.com/yoofcat/krplayer/commit/5436eb8c2c99f7af75bef558460c44bfa8c71f5e) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+
+FIS-154 adds the engine-thread message observer for TJS calls. Both slices were built from [KRPlayer 071fa0001fa89204542d130fb5f0e45117f2a8eb](https://github.com/yoofcat/krplayer/commit/071fa0001fa89204542d130fb5f0e45117f2a8eb) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
