@@ -133,4 +133,10 @@ The unrounded cell derivatives and corresponding ABI come from [KRPlayer 6480325
 The Motion layer ID allocator fix comes from [KRPlayer 4265357e](https://github.com/yoofcat/krplayer/commit/4265357e45c3ef4a8330659ffbf7342afd9235e3).
 Rebuild both arm64 libraries with `python3 Scripts/build-native-runtime.py --sdks both` at that revision. The public headers and ABI are unchanged.
 
-FIS-154 adds the inline translation scheduler for KAGParser and KAGParserEx alongside the Motion layer ID changes. Both arm64 libraries were rebuilt from [KRPlayer a604b066](https://github.com/yoofcat/krplayer/commit/a604b066aa2fc98f3a6330655affadb452bf823b) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+TextRender now restores the default font size on `%;` while keeping other styles.
+Build [KRPlayer 5891a456](https://github.com/yoofcat/krplayer/commit/5891a456f31490e96656d040cb90e2c28efd7f4a)
+with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
+arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
+with the corresponding built object using `ar -r`.
+
+FIS-154 adds the inline translation scheduler for KAGParser and KAGParserEx alongside the Motion and TextRender changes. Both arm64 libraries were rebuilt from [KRPlayer 96188ed7](https://github.com/yoofcat/krplayer/commit/96188ed7dd78552cd89cf5af03e58de68f90e352) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
