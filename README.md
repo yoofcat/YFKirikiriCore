@@ -127,3 +127,5 @@ FIS-154 adds inline story translation to both KAG parsers, including preservatio
 FIS-154 updates the host scheduler to v2 and tracks unchanged source suffixes through nested macro expansion in both KAG parsers. Both slices were rebuilt from [KRPlayer 5436eb8c2c99f7af75bef558460c44bfa8c71f5e](https://github.com/yoofcat/krplayer/commit/5436eb8c2c99f7af75bef558460c44bfa8c71f5e) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
 
 FIS-154 adds the engine-thread message observer for TJS calls. Both slices were built from [KRPlayer 071fa0001fa89204542d130fb5f0e45117f2a8eb](https://github.com/yoofcat/krplayer/commit/071fa0001fa89204542d130fb5f0e45117f2a8eb) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+
+FIS-154 clears temporary predictions when KAGParser and KAGParserEx return to a saved offset. Both slices were built from [KRPlayer 43ca8b5c893eb4b5f30d30db627f1829ffd36ce2](https://github.com/yoofcat/krplayer/commit/43ca8b5c893eb4b5f30d30db627f1829ffd36ce2) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
