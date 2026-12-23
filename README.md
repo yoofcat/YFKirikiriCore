@@ -132,3 +132,9 @@ The unrounded cell derivatives and corresponding ABI come from [KRPlayer 6480325
 
 The Motion layer ID allocator fix comes from [KRPlayer 4265357e](https://github.com/yoofcat/krplayer/commit/4265357e45c3ef4a8330659ffbf7342afd9235e3).
 Rebuild both arm64 libraries with `python3 Scripts/build-native-runtime.py --sdks both` at that revision. The public headers and ABI are unchanged.
+
+TextRender now restores the default font size on `%;` while keeping other styles.
+Build [KRPlayer 5891a456](https://github.com/yoofcat/krplayer/commit/5891a456f31490e96656d040cb90e2c28efd7f4a)
+with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
+arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
+with the corresponding built object using `ar -r`.
