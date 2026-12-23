@@ -139,4 +139,6 @@ with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
 arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
 with the corresponding built object using `ar -r`.
 
-FIS-154 adds the inline translation scheduler for KAGParser and KAGParserEx alongside the Motion and TextRender changes. Both arm64 libraries were rebuilt from [KRPlayer 96188ed7](https://github.com/yoofcat/krplayer/commit/96188ed7dd78552cd89cf5af03e58de68f90e352) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+PackinOne delegates bare names to krkrz and drops a missing registered image suffix only when the remaining name allows native extension lookup. Build [KRPlayer 37aa8fc5](https://github.com/yoofcat/krplayer/commit/37aa8fc53fe4317316f861612133aedf4b98bd8a) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each arm64 slice replace only `LayerTiles.cpp.o` in the archive at `4801cc9` using `ar -r`. Verify both Layer headers with `python3 Scripts/sync_layer_header.py`.
+
+FIS-154 adds the inline translation scheduler for KAGParser and KAGParserEx alongside the Motion, TextRender and PackinOne changes. Both arm64 libraries were rebuilt from [KRPlayer 20bf907c](https://github.com/yoofcat/krplayer/commit/20bf907c427fbea81fcd1161c77daf6b5086d716) with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
