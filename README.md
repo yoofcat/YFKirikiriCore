@@ -140,3 +140,5 @@ arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
 with the corresponding built object using `ar -r`.
 
 PackinOne delegates bare names to krkrz and drops a missing registered image suffix only when the remaining name allows native extension lookup. Build [KRPlayer 37aa8fc5](https://github.com/yoofcat/krplayer/commit/37aa8fc53fe4317316f861612133aedf4b98bd8a) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each arm64 slice replace only `LayerTiles.cpp.o` in the archive at `4801cc9` using `ar -r`. Verify both Layer headers with `python3 Scripts/sync_layer_header.py`.
+
+Both arm64 archives restore weak PSB parent links, remove the Motion source cache self-reference, balance loaded bytecode ownership and invalidate remaining script instances at embedded shutdown. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` from [KRPlayer 29a3474c](https://github.com/yoofcat/krplayer/commit/29a3474c94ce0f788b36b215e75bd80c570e827e). Public headers and ABI are unchanged.
