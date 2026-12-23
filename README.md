@@ -121,3 +121,14 @@ locked source cache. Verify both exports with
 Ordinary Motion sub-players now consume the current progress delta when the parent is stopped. Both arm64 archives were rebuilt from [KRPlayer d15b1aab4f1e651482863581794b67e8ffc75b77](https://github.com/fishercat-studio/krplayer/commit/d15b1aab4f1e651482863581794b67e8ffc75b77) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. Both LayerIntf.h exports were verified with `python3 Scripts/sync_layer_header.py`.
 
 FIS-106 adds the post-mix audio callback in both arm64 archives. The host must supply `kr_host_output_mix`. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer 914770dc1fe265f2e70000c283c75ce978eca7c9](https://github.com/yoofcat/krplayer/commit/914770dc1fe265f2e70000c283c75ce978eca7c9).
+
+Both Motion queue dispatch slices and MotionBatch.h come from [KRPlayer 81a80fd5](https://github.com/yoofcat/krplayer/commit/81a80fd5f8e3ac7e446cd84efea5721ef4ddf752). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The mesh transform cache and completed canvas exchange come from [KRPlayer c47b8569](https://github.com/yoofcat/krplayer/commit/c47b85690da01c05a913abecc5dd19b4cb5cec70). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The optional window presentation sink and corresponding ABI come from [KRPlayer 3ad47f02](https://github.com/yoofcat/krplayer/commit/3ad47f0258a213776bce108da9dedadc7799639a). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The unrounded cell derivatives and corresponding ABI come from [KRPlayer 64803250](https://github.com/yoofcat/krplayer/commit/6480325067ef6235bd5c4a99cd7fb503ad647102). Rebuild with `python3 Scripts/build-native-runtime.py --sdks both` and install ThirdParty/RuntimeExtras/Motion/motion-support/MotionBatch.h in both Headers directories.
+
+The Motion layer ID allocator fix comes from [KRPlayer 4265357e](https://github.com/yoofcat/krplayer/commit/4265357e45c3ef4a8330659ffbf7342afd9235e3).
+Rebuild both arm64 libraries with `python3 Scripts/build-native-runtime.py --sdks both` at that revision. The public headers and ABI are unchanged.
