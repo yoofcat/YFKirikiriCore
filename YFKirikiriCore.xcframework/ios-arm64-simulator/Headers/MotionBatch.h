@@ -18,12 +18,18 @@ struct Triangle {
     bool topLeft[3];
     std::int64_t stepU, stepV;
 };
+// Optional synchronous copy for a window-only image, never the logical target.
+struct DisplaySink {
+    void *context;
+    void (*copy)(void *, const std::uint8_t *);
+};
 struct Batch {
     const Texture *textures;
     std::size_t textureCount;
     const Triangle *triangles;
     std::size_t triangleCount;
     int width, height, pitch;
+    DisplaySink display{};
 };
 using Submit = bool (*)(void *, const Batch &, std::uint8_t *);
 struct Backend {
