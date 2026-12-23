@@ -138,3 +138,5 @@ Build [KRPlayer 5891a456](https://github.com/yoofcat/krplayer/commit/5891a456f31
 with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
 arm64 slice, replace only `TextRenderModule.cpp.o` in the existing archive
 with the corresponding built object using `ar -r`.
+
+PackinOne delegates bare names to krkrz and drops a missing registered image suffix only when the remaining name allows native extension lookup. Build [KRPlayer 37aa8fc5](https://github.com/yoofcat/krplayer/commit/37aa8fc53fe4317316f861612133aedf4b98bd8a) with `python3 Scripts/build-native-runtime.py --sdks both --offline`. For each arm64 slice replace only `LayerTiles.cpp.o` in the archive at `4801cc9` using `ar -r`. Verify both Layer headers with `python3 Scripts/sync_layer_header.py`.
