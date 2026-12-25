@@ -323,6 +323,9 @@
     "ThirdParty/RuntimeExtras/KAGParser/InlineText.h": "b9e6399a1dd1879e97e24598a62d9a14d65bda6f086158e778921373aad17ff9",
     "ThirdParty/RuntimeExtras/KAGParser/KAGParser.cpp": "32fdd2a9aff735c64855b0e6a538e66e3fa7199a51065f26f7213cebef56aa13",
     "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": "2f0b79b026ab9b90cef6b499d121b6a934e86319aec29638b29ca0cf0ac4afd0",
-    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d"
+    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d",
+    "ThirdParty/RuntimeExtras/TextRender/vendor/richtext/include/richtext/TimingInfo.hpp": "b938b33010fb7ec3b714dc5633116e789115b8395356711c0f3387c34be3d633",
+    "ThirdParty/RuntimeExtras/TextRender/vendor/richtext/src/TimingInfo.cpp": "f15404d94b626e0344961bfb7c4de1efecf556826407ff0473e3773880bcf667",
+    "ThirdParty/RuntimeExtras/TextRender/vendor/richtext/LICENSE": "feeb05ae2737742f2c91a77743fcf936089a30c4e4a5ef1efda8df5007261854"
   }
 }

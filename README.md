@@ -14,6 +14,13 @@ The package currently provides the native link product. KRPlayer keeps its host 
 
 ## Build provenance
 
+FIS-182 adds TextRender label sync, key waits and malformed control recovery.
+Both arm64 archives were built from [KRPlayer 6b64d6d0](https://github.com/yoofcat/krplayer/commit/6b64d6d02c79faf6fa74cc54318bb2380391855f)
+using `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+The module includes the pinned richtext TimingInfo implementation. Preserve
+`Licenses/richtext-MIT.txt` and the corresponding third-party notice when redistributing.
+
+
 The binary is produced from the locked native runtime sources and patches in KRPlayer. The exact source revisions and license index are included in THIRD_PARTY_LICENSE_INDEX.md and ThirdPartyNotices.txt.
 
 This repository contains a prebuilt binary package. Rebuilding or updating it must preserve the corresponding source and license obligations, including the FFmpeg LGPLv2.1 requirements.

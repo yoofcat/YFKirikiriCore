@@ -49,3 +49,4 @@
 - Alamofire 5.11.1：游戏资料搜索使用的 Swift HTTP 客户端，固定提交 `3f99050e75bbc6fe71fc323adabb039756680016`。MIT 许可证保存在 `Licenses/Alamofire.txt`，并随 App 分发。[上游许可证](https://github.com/Alamofire/Alamofire/blob/5.11.1/LICENSE)
 
 - Krkr2Compat 的 TJS 入口来自 [吉里吉里 Z 集成版本](https://github.com/krkrz/krkrz_dev/tree/472482fc0bd2f57d95d260e6970e847b3e8cf38d/script) 的 gitlink `c89adf590b79fa7da2c540ccb0a99b0f60c068f5`。合資会社ワムソフト 三上 響。按[集成项目许可](https://github.com/krkrz/krkrz_dev/blob/472482fc0bd2f57d95d260e6970e847b3e8cf38d/LICENSE.md)的三条款声明登记，版权、条件、免责声明同 App 中 external/krkrz/LICENSE。独立脚本仓库没有单列许可，发布前复核该适用范围。仅在构建暂存区修改入口，不包含桌面程序或 DLL。
+- TextRender 文字时序使用 [Wamsoft richtext](https://github.com/wamsoft/richtext/tree/f5264691e5cc8f43a08fb30215a9063da59c2b2d) 的 `TimingInfo.hpp` 和 `TimingInfo.cpp`，固定提交 `f5264691e5cc8f43a08fb30215a9063da59c2b2d`。仅原样编译时间计算模块，保留 [MIT 许可](Licenses/richtext-MIT.txt)。
