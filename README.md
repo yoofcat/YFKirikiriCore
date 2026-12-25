@@ -146,3 +146,5 @@ Both arm64 archives restore weak PSB parent links, remove the Motion source cach
 FIS-154 adds inline translation to KAGParser and KAGParserEx. Both arm64 archives were rebuilt from [KRPlayer 5238cd83](https://github.com/yoofcat/krplayer/commit/5238cd83bb92b7a5d1b6062696d6366937b5f161) with `python3 Scripts/build-native-runtime.py --sdks both --offline`, including the Motion and TJS session lifetime fixes. The source lock matches that checkout.
 
 Both arm64 archives release cached WaveFlags and ncbind property accessors. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer d3a2371c](https://github.com/yoofcat/krplayer/commit/d3a2371cc9a491683d11fc6c2fcaa3810861906f). Public headers and ABI are unchanged.
+
+The TextRender timing, layout and callback changes use [KRPlayer 602e5363](https://github.com/fishercat-studio/krplayer/commit/602e53632f26d5095e6297b138325d9cd0c2b05a). Rebuild both arm64 archives with `python3 Scripts/build-native-runtime.py --sdks both --offline` and verify the Layer headers with `python3 Scripts/sync_layer_header.py`. The exported headers are unchanged.
