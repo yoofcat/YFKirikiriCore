@@ -49,9 +49,9 @@ public:
 		Format = nullptr;
 		Owner = nullptr;
 	}
-	void Create( tTVPWaveFormat* format, bool visBuffer = false ) {
+	void Create( tTVPWaveFormat* format, bool visBuffer = false, tjs_uint frames = 0 ) {
 		Format = format;
-		SampleSize = format->SamplesPerSec / BUFFER_DIVIDER;	// 1sec / div
+		SampleSize = frames ? frames : format->SamplesPerSec / BUFFER_DIVIDER;	// 1sec / div
 		ByteSize = SampleSize * format->BytesPerSample * format->Channels;
 		if(ByteSize <= 0)
 			TVPThrowExceptionMessage(TJS_W("Invalid format."));
