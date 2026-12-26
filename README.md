@@ -148,3 +148,10 @@ FIS-154 adds inline translation to KAGParser and KAGParserEx. Both arm64 archive
 Both arm64 archives release cached WaveFlags and ncbind property accessors. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer d3a2371c](https://github.com/yoofcat/krplayer/commit/d3a2371cc9a491683d11fc6c2fcaa3810861906f). Public headers and ABI are unchanged.
 
 The TextRender timing, layout and callback changes use [KRPlayer 81d27dca](https://github.com/fishercat-studio/krplayer/commit/81d27dca070bd2ce96aaa72a8bd6414658c6512d). Rebuild both arm64 archives with `python3 Scripts/build-native-runtime.py --sdks both --offline` and verify the Layer headers with `python3 Scripts/sync_layer_header.py`. The exported headers are unchanged.
+
+FIS-216 drops completed images for invalidated Bitmap objects and removes
+outstanding loader notifications at shutdown. From
+[KRPlayer 0fc52aee](https://github.com/yoofcat/krplayer/commit/0fc52aee6f198cc268538c1d8551a3b868dc51ca)
+run `python3 Scripts/build-native-runtime.py --sdks both --offline` and
+replace only `GraphicsLoadThread.cpp.o` in the two arm64 archives at
+`cbb1608` using `ar -r`. Public headers and ABI are unchanged.
