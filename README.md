@@ -148,3 +148,10 @@ FIS-154 adds inline translation to KAGParser and KAGParserEx. Both arm64 archive
 Both arm64 archives release cached WaveFlags and ncbind property accessors. Rebuild with `python3 Scripts/build-native-runtime.py --sdks both --offline` from [KRPlayer d3a2371c](https://github.com/yoofcat/krplayer/commit/d3a2371cc9a491683d11fc6c2fcaa3810861906f). Public headers and ABI are unchanged.
 
 The TextRender timing, layout and callback changes use [KRPlayer 81d27dca](https://github.com/fishercat-studio/krplayer/commit/81d27dca070bd2ce96aaa72a8bd6414658c6512d). Rebuild both arm64 archives with `python3 Scripts/build-native-runtime.py --sdks both --offline` and verify the Layer headers with `python3 Scripts/sync_layer_header.py`. The exported headers are unchanged.
+
+FIS-216 keeps a pending main-window draw during a nested modal loop.
+Build [KRPlayer 196530bc](https://github.com/fishercat-studio/krplayer/commit/196530bc72eff0751660acc0870e987d9861e6fc)
+with Xcode 27.3 and `python3 Scripts/build-native-runtime.py --sdks both`.
+For each arm64 slice, replace only `SDLApplication.cpp.o` in the archive
+at 8887c32 using the corresponding Release object and refresh the archive index.
+All other archive members and the public headers are unchanged.
