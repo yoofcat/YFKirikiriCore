@@ -323,6 +323,8 @@
     "ThirdParty/RuntimeExtras/KAGParser/InlineText.h": "b9e6399a1dd1879e97e24598a62d9a14d65bda6f086158e778921373aad17ff9",
     "ThirdParty/RuntimeExtras/KAGParser/KAGParser.cpp": "32fdd2a9aff735c64855b0e6a538e66e3fa7199a51065f26f7213cebef56aa13",
     "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": "2f0b79b026ab9b90cef6b499d121b6a934e86319aec29638b29ca0cf0ac4afd0",
-    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d"
+    "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d",
+    "ThirdParty/RuntimeExtras/TextRender/LICENSE": "d4ceb28a2b6d3e482bf80e108b2043d9e595879d7f52d62f891cbc5a99e2b944",
+    "ThirdParty/RuntimeExtras/TextRender/TextResults.inc": "2aec19646f3d6347aa9de47c8e1cf28d3e0923499f397b2eb9bc7bf215860530"
   }
 }
