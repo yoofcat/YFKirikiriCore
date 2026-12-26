@@ -155,3 +155,10 @@ with Xcode 27.3 and `python3 Scripts/build-native-runtime.py --sdks both`.
 For each arm64 slice, replace only `SDLApplication.cpp.o` in the archive
 at 8887c32 using the corresponding Release object and refresh the archive index.
 All other archive members and the public headers are unchanged.
+
+FIS-216 adds WindowEx SHOWWINDOW subscriptions and modal visibility delivery.
+Use [KRPlayer 5cc49a91](https://github.com/yoofcat/krplayer/commit/5cc49a9153c7b41f8cd290ea0bbbb09cda8e5ad8)
+and the locked Release arm64 configurations for Xcode 27.3. Starting at
+79a9b95, replace only SDLApplication.cpp.o, WindowImpl.cpp.o, WindowIntf.cpp.o
+and WindowExModule.cpp.o in each archive and run ranlib. The public headers
+are unchanged. Full rebuild uses python3 Scripts/build-native-runtime.py --sdks both.
