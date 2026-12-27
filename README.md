@@ -159,9 +159,9 @@ The distributed archives combine the four window objects from a2628be, QueueSoun
 
 ### Hosted window routing
 
-[KRPlayer 3671a915](https://github.com/yoofcat/krplayer/commit/3671a9157ea94562530a7c507d4e695589c72283) contains the locked sources, ordered patches and corresponding bridge. Secondary windows start hidden. The single canvas follows the drawable foreground, while focus and keyboard interception determine key delivery. The bridge uses the private functions `krkrsdl2_host_input_epoch`, `krkrsdl2_host_key_epoch`, `krkrsdl2_host_key_owner` and the boolean result of `krkrsdl2_post_host_touch`.
+[KRPlayer a75b79d0](https://github.com/yoofcat/krplayer/commit/a75b79d0d5244f7a8d756e8a2e1f46fae66d8bec) contains the locked sources, ordered patches and corresponding bridge. Secondary windows start hidden. The single canvas follows the drawable foreground, while focus and keyboard interception determine key delivery. The bridge uses the private functions `krkrsdl2_host_input_epoch`, `krkrsdl2_host_key_epoch`, `krkrsdl2_host_key_owner` and the boolean result of `krkrsdl2_post_host_touch`.
 
-For a full rebuild use `python3 Scripts/build-native-runtime.py --sdks both` at that revision. These incremental slices start with 589d3f8. Stage the locked sources and patches, compile the SDL2 versions of SDLApplication.cpp and WindowImpl.cpp for both arm64 SDKs with their CMake Release flags, including the prefix map described below, and replace the two matching archive members with `ar -r` followed by `ranlib`. Verify all remaining members byte for byte and check the public Layer headers with `Scripts/sync_layer_header.py`.
+For a full rebuild use `python3 Scripts/build-native-runtime.py --sdks both` at that revision. These incremental slices start with 21da889. Stage the locked sources and patches, compile the SDL2 versions of SDLApplication.cpp and WindowImpl.cpp for both arm64 SDKs with their CMake Release flags, including the prefix map described below, and replace the two matching archive members with `ar -r` followed by `ranlib`. Verify all remaining members byte for byte and check the public Layer headers with `Scripts/sync_layer_header.py`.
 
 ### Parser shutdown
 
@@ -180,3 +180,18 @@ to omit local source paths. Replace those four .cpp.o members in the
 corresponding aa1527f archive using `ar -r` and run `ranlib`. Verify both
 Layer headers with `python3 Scripts/sync_layer_header.py`. The other archive
 members, public headers, dependency revisions and licenses are unchanged.
+
+### Mouse-up dispatch lifetime
+
+[KRPlayer 281b31e9](https://github.com/yoofcat/krplayer/commit/281b31e9b486dfa4d1dc0cc9451cc8494b82475d)
+keeps the layer manager alive when a mouse-up handler invalidates its
+window. Both arm64 slices retain the public headers and ABI of 589d3f8.
+
+To reproduce with Xcode 27.3, use the pinned sources and Release configuration
+in KRPlayer's `Scripts/build-native-runtime.py --sdks both --offline`.
+For each SDK, take the Ninja target
+`CMakeFiles/krkrsdl2common.dir/external/krkrz/visual/LayerManager.cpp.o`
+from that SDK's build. Starting from the matching archive at 589d3f8, set
+`ZERO_AR_DATE=1`, replace that member using `xcrun ar -r`, and rebuild the
+index with `xcrun ranlib`. Compare the ordered archive members and their
+digests, excluding the symbol index. Only LayerManager.cpp.o should change.
