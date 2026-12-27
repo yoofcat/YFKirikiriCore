@@ -156,3 +156,9 @@ The multitrack queue update uses [KRPlayer d8144f38](https://github.com/yoofcat/
 Use [KRPlayer 48185b5d](https://github.com/yoofcat/krplayer/commit/48185b5d6b739416bb2ea906d5d0227a145ce901) and `python3 Scripts/build-native-runtime.py --sdks both` to rebuild from the locked sources. Both arm64 slices retain TextRender and the audio queue hook. They also preserve pending main-window frames across modal windows, deliver WindowEx visibility callbacks, and discard stale asynchronous bitmap completions during shutdown.
 
 The distributed archives combine the four window objects from a2628be, QueueSoundBufferImpl.cpp.o and SoundSamples.h from 8b32f0a, and GraphicsLoadThread.cpp.o from 697e560. The remaining object groups match 8887c32. The host must implement kr_host_wave_buffer_frames.
+
+### Hosted secondary window visibility
+
+[KRPlayer 97b344fa](https://github.com/yoofcat/krplayer/commit/97b344fa0201eaacc41ead993d2659ae8ff63cae) contains the locked sources, patch sequence and host bridge. Hosted secondary windows start hidden. A foreground change invalidates queued input and restores the previous visible surface. The bridge uses the private C symbol `krkrsdl2_host_input_epoch` from these slices.
+
+To reproduce, run `python3 Scripts/build-native-runtime.py --sdks both` there. This incremental package uses the same staged source and CMake Release flags to build just `SDLApplication.cpp.o` with Ninja for each arm64 SDK. Replace that member in the corresponding e77205f archive with `xcrun ar -r`. All other object contents, public headers, source locks and licenses are preserved.
