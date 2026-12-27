@@ -156,3 +156,17 @@ The multitrack queue update uses [KRPlayer d8144f38](https://github.com/yoofcat/
 Use [KRPlayer 48185b5d](https://github.com/yoofcat/krplayer/commit/48185b5d6b739416bb2ea906d5d0227a145ce901) and `python3 Scripts/build-native-runtime.py --sdks both` to rebuild from the locked sources. Both arm64 slices retain TextRender and the audio queue hook. They also preserve pending main-window frames across modal windows, deliver WindowEx visibility callbacks, and discard stale asynchronous bitmap completions during shutdown.
 
 The distributed archives combine the four window objects from a2628be, QueueSoundBufferImpl.cpp.o and SoundSamples.h from 8b32f0a, and GraphicsLoadThread.cpp.o from 697e560. The remaining object groups match 8887c32. The host must implement kr_host_wave_buffer_frames.
+
+### PackinOne static image measurement
+
+Source revision in KRPlayer is `a8265290dc8d998ee006f687037ba90474231b56`.
+Both arm64 slices add the optional `kr_link_pack_image_size` entry point.
+The host calls it only when linking PackinOne. Existing hosts need no changes.
+Build with `python3 Scripts/build-native-runtime.py --sdks both --offline`
+using Xcode 27.3. For each SDK reuse the Release Ninja compile commands for
+LayerTiles.cpp, GraphicsLoaderIntf.cpp, LoadJPEG.cpp and LoadPNG.cpp with
+`-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2` from the KRPlayer root
+to omit local source paths. Replace those four .cpp.o members in the
+corresponding e77205f archive using `ar -r` and run `ranlib`. Verify both
+Layer headers with `python3 Scripts/sync_layer_header.py`. The other archive
+members, public headers, dependency revisions and licenses are unchanged.
