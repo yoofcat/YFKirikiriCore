@@ -174,3 +174,18 @@ to omit local source paths. Replace those four .cpp.o members in the
 corresponding aa1527f archive using `ar -r` and run `ranlib`. Verify both
 Layer headers with `python3 Scripts/sync_layer_header.py`. The other archive
 members, public headers, dependency revisions and licenses are unchanged.
+
+### Mouse-up dispatch lifetime
+
+[KRPlayer 281b31e9](https://github.com/yoofcat/krplayer/commit/281b31e9b486dfa4d1dc0cc9451cc8494b82475d)
+keeps the layer manager alive when a mouse-up handler invalidates its
+window. Both arm64 slices retain the public headers and ABI of 589d3f8.
+
+To reproduce with Xcode 27.3, use the pinned sources and Release configuration
+in KRPlayer's `Scripts/build-native-runtime.py --sdks both --offline`.
+For each SDK, take the Ninja target
+`CMakeFiles/krkrsdl2common.dir/external/krkrz/visual/LayerManager.cpp.o`
+from that SDK's build. Starting from the matching archive at 589d3f8, set
+`ZERO_AR_DATE=1`, replace that member using `xcrun ar -r`, and rebuild the
+index with `xcrun ranlib`. Compare the ordered archive members and their
+digests, excluding the symbol index. Only LayerManager.cpp.o should change.
