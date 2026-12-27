@@ -157,8 +157,26 @@ Use [KRPlayer 48185b5d](https://github.com/yoofcat/krplayer/commit/48185b5d6b739
 
 The distributed archives combine the four window objects from a2628be, QueueSoundBufferImpl.cpp.o and SoundSamples.h from 8b32f0a, and GraphicsLoadThread.cpp.o from 697e560. The remaining object groups match 8887c32. The host must implement kr_host_wave_buffer_frames.
 
-### Hosted secondary window visibility
+### Hosted window routing
 
-[KRPlayer 97b344fa](https://github.com/yoofcat/krplayer/commit/97b344fa0201eaacc41ead993d2659ae8ff63cae) contains the locked sources, patch sequence and host bridge. Hosted secondary windows start hidden. A foreground change invalidates queued input and restores the previous visible surface. The bridge uses the private C symbol `krkrsdl2_host_input_epoch` from these slices.
+[KRPlayer 3671a915](https://github.com/yoofcat/krplayer/commit/3671a9157ea94562530a7c507d4e695589c72283) contains the locked sources, ordered patches and corresponding bridge. Secondary windows start hidden. The single canvas follows the drawable foreground, while focus and keyboard interception determine key delivery. The bridge uses the private functions `krkrsdl2_host_input_epoch`, `krkrsdl2_host_key_epoch`, `krkrsdl2_host_key_owner` and the boolean result of `krkrsdl2_post_host_touch`.
 
-To reproduce, run `python3 Scripts/build-native-runtime.py --sdks both` there. This incremental package uses the same staged source and CMake Release flags to build just `SDLApplication.cpp.o` with Ninja for each arm64 SDK. Replace that member in the corresponding e77205f archive with `xcrun ar -r`. All other object contents, public headers, source locks and licenses are preserved.
+For a full rebuild use `python3 Scripts/build-native-runtime.py --sdks both` at that revision. These incremental slices start with 589d3f8. Stage the locked sources and patches, compile the SDL2 versions of SDLApplication.cpp and WindowImpl.cpp for both arm64 SDKs with their CMake Release flags, including the prefix map described below, and replace the two matching archive members with `ar -r` followed by `ranlib`. Verify all remaining members byte for byte and check the public Layer headers with `Scripts/sync_layer_header.py`.
+
+### Parser shutdown
+
+Rebuild both slices from [KRPlayer b36b3872](https://github.com/yoofcat/krplayer/commit/b36b3872f460747e304d5c20beb9056338a6ccef) with `python3 Scripts/build-native-runtime.py --sdks both`. Starting from e77205f, replace only KAGParserExModule.cpp.o, KAGParserExbModule.cpp.o, ExtKAGParserModule.cpp.o, ScriptMgnIntf.cpp.o and tjsObject.cpp.o in each matching archive using `xcrun ar -r` and rebuild its index with `xcrun ranlib`. All other object groups and exported headers are unchanged. The host reads `krkrsdl2_script_shutdown_failure()` on the engine thread before releasing its session.
+
+### PackinOne static image measurement
+
+Source revision in KRPlayer is `a8265290dc8d998ee006f687037ba90474231b56`.
+Both arm64 slices add the optional `kr_link_pack_image_size` entry point.
+The host calls it only when linking PackinOne. Existing hosts need no changes.
+Build with `python3 Scripts/build-native-runtime.py --sdks both --offline`
+using Xcode 27.3. For each SDK reuse the Release Ninja compile commands for
+LayerTiles.cpp, GraphicsLoaderIntf.cpp, LoadJPEG.cpp and LoadPNG.cpp with
+`-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2` from the KRPlayer root
+to omit local source paths. Replace those four .cpp.o members in the
+corresponding aa1527f archive using `ar -r` and run `ranlib`. Verify both
+Layer headers with `python3 Scripts/sync_layer_header.py`. The other archive
+members, public headers, dependency revisions and licenses are unchanged.
