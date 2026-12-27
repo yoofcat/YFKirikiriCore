@@ -156,3 +156,7 @@ The multitrack queue update uses [KRPlayer d8144f38](https://github.com/yoofcat/
 Use [KRPlayer 48185b5d](https://github.com/yoofcat/krplayer/commit/48185b5d6b739416bb2ea906d5d0227a145ce901) and `python3 Scripts/build-native-runtime.py --sdks both` to rebuild from the locked sources. Both arm64 slices retain TextRender and the audio queue hook. They also preserve pending main-window frames across modal windows, deliver WindowEx visibility callbacks, and discard stale asynchronous bitmap completions during shutdown.
 
 The distributed archives combine the four window objects from a2628be, QueueSoundBufferImpl.cpp.o and SoundSamples.h from 8b32f0a, and GraphicsLoadThread.cpp.o from 697e560. The remaining object groups match 8887c32. The host must implement kr_host_wave_buffer_frames.
+
+### Parser shutdown
+
+Rebuild both slices from [KRPlayer 600f7d8d](https://github.com/yoofcat/krplayer/commit/600f7d8ded7924dd4f7a43a0883f97ae659c8d04) with `python3 Scripts/build-native-runtime.py --sdks both`. Starting from e77205f, replace only KAGParserExModule.cpp.o, KAGParserExbModule.cpp.o, ExtKAGParserModule.cpp.o, ScriptMgnIntf.cpp.o and tjsObject.cpp.o in each matching archive using `xcrun ar -r` and rebuild its index with `xcrun ranlib`. All other object groups and exported headers are unchanged. The host reads `krkrsdl2_script_shutdown_failure()` on the engine thread before releasing its session.
