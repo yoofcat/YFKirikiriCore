@@ -157,6 +157,12 @@ Use [KRPlayer 48185b5d](https://github.com/yoofcat/krplayer/commit/48185b5d6b739
 
 The distributed archives combine the four window objects from a2628be, QueueSoundBufferImpl.cpp.o and SoundSamples.h from 8b32f0a, and GraphicsLoadThread.cpp.o from 697e560. The remaining object groups match 8887c32. The host must implement kr_host_wave_buffer_frames.
 
+### Hosted window routing
+
+[KRPlayer a75b79d0](https://github.com/yoofcat/krplayer/commit/a75b79d0d5244f7a8d756e8a2e1f46fae66d8bec) contains the locked sources, ordered patches and corresponding bridge. Secondary windows start hidden. The single canvas follows the drawable foreground, while focus and keyboard interception determine key delivery. The bridge uses the private functions `krkrsdl2_host_input_epoch`, `krkrsdl2_host_key_epoch`, `krkrsdl2_host_key_owner` and the boolean result of `krkrsdl2_post_host_touch`.
+
+For a full rebuild use `python3 Scripts/build-native-runtime.py --sdks both` at that revision. These incremental slices start with 21da889. Stage the locked sources and patches, compile the SDL2 versions of SDLApplication.cpp and WindowImpl.cpp for both arm64 SDKs with their CMake Release flags, including the prefix map described below, and replace the two matching archive members with `ar -r` followed by `ranlib`. Verify all remaining members byte for byte and check the public Layer headers with `Scripts/sync_layer_header.py`.
+
 ### Parser shutdown
 
 Rebuild both slices from [KRPlayer b36b3872](https://github.com/yoofcat/krplayer/commit/b36b3872f460747e304d5c20beb9056338a6ccef) with `python3 Scripts/build-native-runtime.py --sdks both`. Starting from e77205f, replace only KAGParserExModule.cpp.o, KAGParserExbModule.cpp.o, ExtKAGParserModule.cpp.o, ScriptMgnIntf.cpp.o and tjsObject.cpp.o in each matching archive using `xcrun ar -r` and rebuild its index with `xcrun ranlib`. All other object groups and exported headers are unchanged. The host reads `krkrsdl2_script_shutdown_failure()` on the engine thread before releasing its session.
