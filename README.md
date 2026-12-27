@@ -160,3 +160,17 @@ The distributed archives combine the four window objects from a2628be, QueueSoun
 ### Parser shutdown
 
 Rebuild both slices from [KRPlayer b36b3872](https://github.com/yoofcat/krplayer/commit/b36b3872f460747e304d5c20beb9056338a6ccef) with `python3 Scripts/build-native-runtime.py --sdks both`. Starting from e77205f, replace only KAGParserExModule.cpp.o, KAGParserExbModule.cpp.o, ExtKAGParserModule.cpp.o, ScriptMgnIntf.cpp.o and tjsObject.cpp.o in each matching archive using `xcrun ar -r` and rebuild its index with `xcrun ranlib`. All other object groups and exported headers are unchanged. The host reads `krkrsdl2_script_shutdown_failure()` on the engine thread before releasing its session.
+
+### PackinOne static image measurement
+
+Source revision in KRPlayer is `a8265290dc8d998ee006f687037ba90474231b56`.
+Both arm64 slices add the optional `kr_link_pack_image_size` entry point.
+The host calls it only when linking PackinOne. Existing hosts need no changes.
+Build with `python3 Scripts/build-native-runtime.py --sdks both --offline`
+using Xcode 27.3. For each SDK reuse the Release Ninja compile commands for
+LayerTiles.cpp, GraphicsLoaderIntf.cpp, LoadJPEG.cpp and LoadPNG.cpp with
+`-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2` from the KRPlayer root
+to omit local source paths. Replace those four .cpp.o members in the
+corresponding aa1527f archive using `ar -r` and run `ranlib`. Verify both
+Layer headers with `python3 Scripts/sync_layer_header.py`. The other archive
+members, public headers, dependency revisions and licenses are unchanged.
