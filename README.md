@@ -288,24 +288,24 @@ runtime changes. Public headers, third-party revisions and licenses are unchange
 
 ### Squirrel numeric conversion and KAG parser adapters
 
-[KRPlayer d61effce](https://github.com/yoofcat/krplayer/commit/d61effce22df7efa69c300a64daa31644794cf97)
+[KRPlayer b64cf288](https://github.com/yoofcat/krplayer/commit/b64cf28821d8d40a1d846b26cf47c9ba5d81a9c0)
 stops numeric conversion at the first non-ASCII UTF-16 code unit. The parsing
 endpoint remains relative to the original string. The two KAG adapters share
 the common transformations, with byte-identical generated sources for each
 variant. Both builds include the XP3 isolation patch from
-[KRPlayer 61b5efaf](https://github.com/fishercat-studio/krplayer/commit/61b5efaf791851bf9399047974b61df18b439a77).
+[KRPlayer 87e71e94](https://github.com/yoofcat/krplayer/commit/87e71e940faf4ca1d357c7a54ad20c63e8ca11ae).
 The source lock and exported headers are unchanged from edb1215.
 
 The build used Xcode 27.3 and the iOS 17 minimum target. The full build records
-the base checkout [807ea209](https://github.com/fishercat-studio/krplayer/commit/807ea209857a68ee72453e8cbb0f00870e7a69d7)
+the base checkout [807ea209](https://github.com/yoofcat/krplayer/commit/807ea209857a68ee72453e8cbb0f00870e7a69d7)
 in its revision string. From that clean checkout, apply both native source
 changes below. Build timestamps and absolute FFmpeg paths may vary.
 Set `CORE` to a clean package checkout at edb1215 (including Motion.Player.setCoord and numeric TextRender sizes).
 
 ```sh
-git diff d61effce^ d61effce -- Scripts/build-native-runtime.py ThirdParty/RuntimeExtras | git apply
-git diff 61b5efaf^ 61b5efaf -- Scripts/build-native-runtime.py \
+git diff 87e71e94^ 87e71e94 -- Scripts/build-native-runtime.py \
     ThirdParty/Patches/krkrsdl2-ios-xp3-member-isolation.patch | git apply
+git diff b64cf288^ b64cf288 -- Scripts/build-native-runtime.py ThirdParty/RuntimeExtras | git apply
 python3 Scripts/prepare-runtime-sources.py
 export CFLAGS="-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2"
 export CXXFLAGS="$CFLAGS"
