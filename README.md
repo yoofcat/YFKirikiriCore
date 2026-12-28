@@ -259,3 +259,16 @@ in each SDK build tree. Starting with the corresponding library at b0a6b79,
 replace just that object with `ZERO_AR_DATE=1 xcrun ar -r` and run
 `ZERO_AR_DATE=1 xcrun ranlib`. Compare every archive member in order excluding
 the symbol index. The public headers, source lock and licenses are unchanged.
+
+### Motion.Player coordinates
+
+[KRPlayer 00ac607e](https://github.com/yoofcat/krplayer/commit/00ac607e6196c5e8ee9d942fba041c84851c04f6)
+keeps the upstream Motion.Player.setCoord binding. Build with Xcode 27.3
+and `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+For each SDK use the Release object
+`Build/Native/<sdk>/CMakeFiles/krplayer_ncbind_plugins.dir/src/plugins/native/motionplayer/main.cpp.o`.
+Starting with eb8c5c4, replace only the main.cpp.o that references
+motion::Player::playCompat (first member, excluding the symbol table).
+Preserve the other main.cpp.o and archive order. Regenerate the symbol
+table with `ZERO_AR_DATE=1 xcrun ranlib` and compare member digests.
+Both new objects also reference motion::Player::setCoordCompat.
