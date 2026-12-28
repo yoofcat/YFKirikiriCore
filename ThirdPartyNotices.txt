@@ -9,6 +9,10 @@ Single-precision fftsg.c from krkrz/fftgraph cc73ac6e0e06bb2e5c37759a6bf147db5c9
 
 You may use, copy, modify and distribute this code for any purpose (include commercial use) and without fee. Please refer to this package when you modify this code.
 
+===== wfBasicEffect and wfTypicalDSP (krkr-ns) =====
+Adapted from DrFlyingPig/krkr-ns d4fd1aced2bd8160660491f25b2c1f9330430676
+WaveTypicalDsp.cpp, WaveBasicEffects.cpp, WaveEffect.cpp and WaveEffect.h share the Kirikiri SDL2 MIT license below.
+
 ===== LICENSE =====
 Copyright (C) Kirikiri SDL2 Developers
 
@@ -87,6 +91,10 @@ Both upstream readme files specify the Kirikiri license below.
 
 ===== shrinkCopy (wamsoft/shrinkCopy 007fbba3) =====
 Author: miahmie. The upstream readme specifies the Kirikiri license below.
+
+===== layerExRaster (wamsoft/layerExRaster a4c9be0) =====
+Author: わたなべごう. The upstream readme specifies the Kirikiri license below.
+KRPlayer extends raster sampling to positive periods shorter than one scanline.
 
 ===== layerExBTOA (wamsoft/layerExBTOA a57e7a2) =====
 Author: わたなべごう. The upstream readme specifies the Kirikiri license below.
@@ -4145,10 +4153,10 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 
-PSD decoder (krkrw e39711aa3255, ports/psdfile-wasm and reference/krkr2)
+PSD decoder (2468785842/krkr2 7149e207a122, native adaptation)
 AlphaMovie (wamsoft/AlphaMovie 0a910880af86), Copyright T.Imoto <http://www.kaede-software.com>
-KAGParser (krkrw e39711aa3255, reference/krkr2)
-TCWF decoder (krkrw e39711aa3255, ports/wutcwf-wasm, based on reference/krkr2)
+KAGParser (Kirikiri 2, cpp/core/base)
+TCWF decoder (adapted from Kirikiri 2 wutcwf.cpp)
 MotionPlayer (2468785842/krkr2 7149e207a122)
 PSB, NCBind, ScriptsEx, TextRender, CSVParser and getSample reference (2468785842/krkr2 7149e207a122)
 Copyright (c), W.Dee and contributors All rights reserved.
@@ -5155,7 +5163,7 @@ CxImage home page: http://www.xdp.it
 --------------------------------------------------------------------------------
 
 
-Blend2D (krkrw e39711aa3255 reference/blend2d)
+Blend2D (blend2d/blend2d d2027ebfd6aa)
 Copyright (c) 2017-2024 The Blend2D Authors
 
 This software is provided 'as-is', without any express or implied
@@ -6659,6 +6667,20 @@ necessary.  Here is a sample; alter the names:
 That's all there is to it!
 
 
+===== LZMA SDK 26.06 (7z game import) =====
+LZMA SDK is written and placed in the public domain by Igor Pavlov.
+
+Some code in LZMA SDK is based on public domain code from another developers:
+  1) PPMd var.H (2001): Dmitry Shkarin
+  2) SHA-256: Wei Dai (Crypto++ library)
+
+Anyone is free to copy, modify, publish, use, compile, sell, or distribute the
+original LZMA SDK code, either in source code form or as a compiled binary, for
+any purpose, commercial or non-commercial, and by any means.
+
+LZMA SDK code is compatible with open source licenses, for example, you can
+include it to GNU GPL or GNU LGPL code.
+
 ===== libarchive 3.8.11 (03036ffa409a2aa1c5bbad35be2202641a040fda) =====
 The libarchive distribution as a whole is Copyright by Tim Kientzle
 and is subject to the copyright notice reproduced at the bottom of
@@ -6771,6 +6793,8 @@ freely, subject to the following restrictions:
 
 Squirrel 2.2.4 and the Kirikiri Squirrel bridge
 Squirrel VM source from Kirikiri 2 at dec49af97e174d31059c3ccd7efc700ba3c6b788.
+Native port modified for UTF-16, 64-bit bytecode and bounded stream access.
+sqobject: copyright (c)2009 http://wamsoft.jp (zlib license).
 The Kirikiri bridge follows the Kirikiri license included in this distribution.
 
 Copyright (c) 2003-2009 Alberto Demichelis
@@ -6856,7 +6880,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-SwiftMessages 10.1.0
+SwiftMessages (bef9d675aaf30e91c354a7c0e2b920b8e06ae0ab)
 Fork: https://github.com/yoofcat/SwiftMessages
 Upstream: https://github.com/SwiftKickMobile/SwiftMessages
 
