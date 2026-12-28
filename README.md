@@ -326,3 +326,12 @@ the archive index, all 1,663 members retain their order and 1,660 retain
 their bytes, including the Motion, XP3 and legacy raster objects. Compare
 the full symbol multiset and member hashes against edb1215. The notices
 include the Squirrel bridge modification and sqobject attribution.
+
+The PSBFile script root fix comes from [KRPlayer 822438f8](https://github.com/fishercat-studio/krplayer/commit/822438f844240cb9cbf5ef56a6d3426f5ae9abf7).
+To reproduce the Release objects, run `python3 Scripts/build-native-runtime.py --sdks both`
+there. In both 474c336 archives replace only member 36 (one-based, excluding
+the index), the main.cpp.o defining kr_psbfile_registration_anchor immediately
+before PSBValue.cpp.o, with the corresponding object from
+`Build/Native/<sdk>/CMakeFiles/krplayer_ncbind_plugins.dir/src/plugins/native/motion-deps/psbfile/`.
+Regenerate the archive index with xcrun ranlib. The other 1,662 members in
+each archive are byte-identical. Public headers and licenses are unchanged.
