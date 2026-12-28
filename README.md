@@ -209,3 +209,20 @@ Starting from the corresponding arm64 archive at c559bcd, use
 `ZERO_AR_DATE=1 xcrun ar -r` followed by `ZERO_AR_DATE=1 xcrun ranlib`.
 Only EventImpl.cpp.o changes in each archive, excluding the symbol index.
 Verify both exported Layer headers with `Scripts/sync_layer_header.py`.
+
+### Window arguments and shutdown ownership
+
+[KRPlayer #286](https://github.com/yoofcat/krplayer/pull/286) is included in
+[9c6bc74a](https://github.com/yoofcat/krplayer/commit/9c6bc74acc4ff03cf1e748bcdad0a27c6f94bf29).
+Use Xcode 27.3 and the locked sources with
+`python3 Scripts/build-native-runtime.py --sdks both --offline`.
+For each SDK compile WindowExModule, WindowImpl, WindowIntf, ScriptMgnIntf,
+EventIntf and tjsObject with the matching arm64 CMake Release flags.
+Use the SDL precompiled header as a textual forced include where applicable
+and `-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2`.
+Starting from Core 0349f05, replace only these six .cpp.o members per
+archive with `ZERO_AR_DATE=1 xcrun ar -r` and run `ZERO_AR_DATE=1 xcrun ranlib`.
+Copy the staged src/core/visual/sdl2/WindowImpl.h into both Headers directories.
+Verify the two Layer headers with Scripts/sync_layer_header.py and compare
+all other archive members including EventImpl.cpp.o and LayerExRasterModule.cpp.o
+byte for byte with 0349f05.
