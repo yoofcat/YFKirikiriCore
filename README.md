@@ -243,3 +243,19 @@ Replace only this member of the corresponding arm64 archive with
 `ZERO_AR_DATE=1 xcrun ranlib`. Compare ordered member names and hashes excluding
 the symbol table. Validate the two exported headers with
 `Scripts/sync_layer_header.py`. No dependencies or license terms changed.
+
+### XP3 member read errors
+
+[KRPlayer bcdbb64b](https://github.com/yoofcat/krplayer/commit/bcdbb64b189c3fee13e9bda502861fa11588adea)
+isolates a structurally valid raw entry with overstated lengths at open time.
+Lookup still selects the same archive. An attempt to open the entry fails
+before creating a stream or invoking content filters.
+
+Use Xcode 27.3 and the locked sources at that revision. Build the two
+Release targets with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+The incremental build uses the same CMake configuration and targets only
+`CMakeFiles/krkrsdl2common.dir/external/krkrz/base/XP3Archive.cpp.o`
+in each SDK build tree. Starting with the corresponding library at b0a6b79,
+replace just that object with `ZERO_AR_DATE=1 xcrun ar -r` and run
+`ZERO_AR_DATE=1 xcrun ranlib`. Compare every archive member in order excluding
+the symbol index. The public headers, source lock and licenses are unchanged.
