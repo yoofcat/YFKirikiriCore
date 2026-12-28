@@ -226,3 +226,20 @@ Copy the staged src/core/visual/sdl2/WindowImpl.h into both Headers directories.
 Verify the two Layer headers with Scripts/sync_layer_header.py and compare
 all other archive members including EventImpl.cpp.o and LayerExRasterModule.cpp.o
 byte for byte with 0349f05.
+
+### On-demand XP3 script environment
+
+[KRPlayer b458b918](https://github.com/yoofcat/krplayer/commit/b458b9181ac36acf82f4873039650f65fbf2f69c)
+combines the isolated script utilities with first-entry initialization and
+streaming for modes other than 1. The first stream retains its context and
+log calls remain restricted to the thread that linked the plugin.
+
+For both SDKs use Xcode 27.3 and the locked Release build at that revision
+(`python3 Scripts/build-native-runtime.py --sdks both --offline`).
+Use the `krplayer_ncbind_plugins` target's
+`src/plugins/native/kirikiroid2/Kirikiroid2Module.cpp.o` for each architecture.
+Replace only this member of the corresponding arm64 archive with
+`ZERO_AR_DATE=1 xcrun ar -r` and rebuild its index with
+`ZERO_AR_DATE=1 xcrun ranlib`. Compare ordered member names and hashes excluding
+the symbol table. Validate the two exported headers with
+`Scripts/sync_layer_header.py`. No dependencies or license terms changed.
