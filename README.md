@@ -327,7 +327,7 @@ their bytes, including the Motion, XP3 and legacy raster objects. Compare
 the full symbol multiset and member hashes against edb1215. The notices
 include the Squirrel bridge modification and sqobject attribution.
 
-The PSBFile script root fix comes from [KRPlayer b5caeda5](https://github.com/fishercat-studio/krplayer/commit/b5caeda55b5f6d38f1624ba6e17912cb4992253e).
+The PSBFile script root fix comes from [KRPlayer 822438f8](https://github.com/fishercat-studio/krplayer/commit/822438f844240cb9cbf5ef56a6d3426f5ae9abf7).
 To reproduce the Release objects, run `python3 Scripts/build-native-runtime.py --sdks both`
 there. In both 474c336 archives replace only member 36 (one-based, excluding
 the index), the main.cpp.o defining kr_psbfile_registration_anchor immediately
