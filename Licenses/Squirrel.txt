@@ -1,5 +1,7 @@
 Squirrel 2.2.4 and the Kirikiri Squirrel bridge
 Squirrel VM source from Kirikiri 2 at dec49af97e174d31059c3ccd7efc700ba3c6b788.
+Native port modified for UTF-16, 64-bit bytecode and bounded stream access.
+sqobject: copyright (c)2009 http://wamsoft.jp (zlib license).
 The Kirikiri bridge follows the Kirikiri license included in this distribution.
 
 Copyright (c) 2003-2009 Alberto Demichelis

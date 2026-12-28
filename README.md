@@ -285,3 +285,44 @@ with `ZERO_AR_DATE=1 xcrun ar -r` and refresh the index with
 `ZERO_AR_DATE=1 xcrun ranlib`. Verify the member against the full build and
 compare all other members in order with the parent. This preserves unrelated
 runtime changes. Public headers, third-party revisions and licenses are unchanged.
+
+### Squirrel numeric conversion and KAG parser adapters
+
+[KRPlayer d61effce](https://github.com/yoofcat/krplayer/commit/d61effce22df7efa69c300a64daa31644794cf97)
+stops numeric conversion at the first non-ASCII UTF-16 code unit. The parsing
+endpoint remains relative to the original string. The two KAG adapters share
+the common transformations, with byte-identical generated sources for each
+variant. Both builds include the XP3 isolation patch from
+[KRPlayer 61b5efaf](https://github.com/fishercat-studio/krplayer/commit/61b5efaf791851bf9399047974b61df18b439a77).
+The source lock and exported headers are unchanged from edb1215.
+
+The build used Xcode 27.3 and the iOS 17 minimum target. The full build records
+the base checkout [807ea209](https://github.com/fishercat-studio/krplayer/commit/807ea209857a68ee72453e8cbb0f00870e7a69d7)
+in its revision string. From that clean checkout, apply both native source
+changes below. Build timestamps and absolute FFmpeg paths may vary.
+Set `CORE` to a clean package checkout at edb1215 (including Motion.Player.setCoord and numeric TextRender sizes).
+
+```sh
+git diff d61effce^ d61effce -- Scripts/build-native-runtime.py ThirdParty/RuntimeExtras | git apply
+git diff 61b5efaf^ 61b5efaf -- Scripts/build-native-runtime.py \
+    ThirdParty/Patches/krkrsdl2-ios-xp3-member-isolation.patch | git apply
+python3 Scripts/prepare-runtime-sources.py
+export CFLAGS="-ffile-prefix-map=$PWD/Build/Native/Source=krkrsdl2"
+export CXXFLAGS="$CFLAGS"
+python3 Scripts/build-native-runtime.py --sdks both --offline
+for slice in ios-arm64 ios-arm64-simulator; do
+    src="$PWD/ThirdParty/Artifacts/KRKRCore.xcframework/$slice/libKRKRCore.a"
+    dst="$CORE/YFKirikiriCore.xcframework/$slice/libKRKRCore.a"
+    tmp=$(mktemp -d)
+    (cd "$tmp" && xcrun ar -x "$src" sqbaselib.cpp.o sqlexer.cpp.o sqstdstring.cpp.o &&
+        ZERO_AR_DATE=1 xcrun ar -r "$dst" sqbaselib.cpp.o sqlexer.cpp.o sqstdstring.cpp.o &&
+        ZERO_AR_DATE=1 xcrun ranlib "$dst")
+done
+python3 Scripts/sync_layer_header.py "$CORE/YFKirikiriCore.xcframework"
+```
+
+Each arm64 Release slice replaces only these three Squirrel objects. Excluding
+the archive index, all 1,663 members retain their order and 1,660 retain
+their bytes, including the Motion, XP3 and legacy raster objects. Compare
+the full symbol multiset and member hashes against edb1215. The notices
+include the Squirrel bridge modification and sqobject attribution.
