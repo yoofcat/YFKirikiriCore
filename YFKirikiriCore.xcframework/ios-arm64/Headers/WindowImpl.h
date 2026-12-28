@@ -14,6 +14,7 @@
 #define WindowImplH
 
 #include "WindowIntf.h"
+#include <cstdint>
 
 
 /*[*/
@@ -252,6 +253,10 @@ class tTJSNI_BaseLayer;
 class tTJSNI_Window : public tTJSNI_BaseWindow
 {
 	TTVPWindowForm *Form;
+	// windowEx callbacks are opt-in and scoped to the linked engine epoch.
+	std::uint64_t WindowExResizeEpoch = 0;
+	bool WindowExResizeDispatching = false;
+	bool ResizeWithWindowEx(tjs_int w, tjs_int h, bool inner, tjs_int edge);
 #if 0
 	class tTVPVSyncTimingThread *VSyncTimingThread;
 #endif
@@ -262,6 +267,18 @@ public:
 		iTJSDispatch2 *tjs_obj);
 	void TJS_INTF_METHOD Invalidate();
 	bool CloseFlag;
+	void SetWindowExClientSize(tjs_int w, tjs_int h);
+	void RegisterWindowExResizeEvents();
+	void UnregisterWindowExResizeEvents();
+	void ResetWindowExIcon();
+	bool GetWindowExMinimized() const;
+	bool GetWindowExMaximized() const;
+	void SetWindowExMaximized(bool maximized);
+	bool GetWindowExUserResizeDisabled() const;
+	void GetWindowExOuterRect(tjs_int &x, tjs_int &y, tjs_int &w, tjs_int &h) const;
+	void GetWindowExNormalRect(tjs_int &x, tjs_int &y, tjs_int &w, tjs_int &h) const;
+	void GetWindowExClientRect(tjs_int &x, tjs_int &y, tjs_int &w, tjs_int &h) const;
+	void SetWindowExUserResizeDisabled(bool disabled);
 
 public:
 	bool CanDeliverEvents() const; // tTJSNI_BaseWindow::CanDeliverEvents override
