@@ -195,3 +195,17 @@ from that SDK's build. Starting from the matching archive at 589d3f8, set
 `ZERO_AR_DATE=1`, replace that member using `xcrun ar -r`, and rebuild the
 index with `xcrun ranlib`. Compare the ordered archive members and their
 digests, excluding the symbol index. Only LayerManager.cpp.o should change.
+
+### Continuous events across embedded sessions
+
+[KRPlayer 9c6bc74a](https://github.com/yoofcat/krplayer/commit/9c6bc74acc4ff03cf1e748bcdad0a27c6f94bf29)
+reads the current continuous event frequency when delivery starts. A new
+session without a frequency option resumes normal frame scheduling.
+
+To reproduce with Xcode 27.3, build the locked sources at that revision with
+`python3 Scripts/build-native-runtime.py --sdks both --offline`. For each
+SDK take `Build/Native/<sdk>/CMakeFiles/krkrsdl2common.dir/src/core/base/sdl2/EventImpl.cpp.o`.
+Starting from the corresponding arm64 archive at c559bcd, use
+`ZERO_AR_DATE=1 xcrun ar -r` followed by `ZERO_AR_DATE=1 xcrun ranlib`.
+Only EventImpl.cpp.o changes in each archive, excluding the symbol index.
+Verify both exported Layer headers with `Scripts/sync_layer_header.py`.
