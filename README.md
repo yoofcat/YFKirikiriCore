@@ -272,3 +272,16 @@ motion::Player::playCompat (first member, excluding the symbol table).
 Preserve the other main.cpp.o and archive order. Regenerate the symbol
 table with `ZERO_AR_DATE=1 xcrun ranlib` and compare member digests.
 Both new objects also reference motion::Player::setCoordCompat.
+
+### Numeric TextRender font sizes
+
+[KRPlayer 559a1b7d](https://github.com/yoofcat/krplayer/commit/559a1b7dc4f7dce35faf68718fdd97efdf77c622)
+accepts numeric size fields in TextRender font dictionaries without treating
+them as string commands. Build the locked sources with Xcode 27.3 using
+`python3 Scripts/build-native-runtime.py --sdks both`. For each SDK take
+`Build/Native/<sdk>/CMakeFiles/krplayer_ncbind_plugins.dir/src/plugins/native/textrender/TextRenderModule.cpp.o`.
+Starting from the corresponding slice on the parent commit, replace this member
+with `ZERO_AR_DATE=1 xcrun ar -r` and refresh the index with
+`ZERO_AR_DATE=1 xcrun ranlib`. Verify the member against the full build and
+compare all other members in order with the parent. This preserves unrelated
+runtime changes. Public headers, third-party revisions and licenses are unchanged.
