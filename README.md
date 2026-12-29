@@ -335,3 +335,13 @@ before PSBValue.cpp.o, with the corresponding object from
 `Build/Native/<sdk>/CMakeFiles/krplayer_ncbind_plugins.dir/src/plugins/native/motion-deps/psbfile/`.
 Regenerate the archive index with xcrun ranlib. The other 1,662 members in
 each archive are byte-identical. Public headers and licenses are unchanged.
+
+The FIS-216 runtime compatibility update is built from
+[KRPlayer 1136ea09](https://github.com/yoofcat/krplayer/commit/1136ea0990ff4357f31fe69e6a0a8339473a69ef).
+Run `python3 Scripts/build-native-runtime.py --sdks both` there and copy each
+Release libKRKRCore.a from ThirdParty/Artifacts/KRKRCore.xcframework to the
+corresponding arm64 directory. Run `python3 Scripts/sync_layer_header.py
+"$CORE/YFKirikiriCore.xcframework"` to verify the exported Layer headers.
+Use the matching App host bridge for display rotation and plugin callbacks.
+The PSD implementation uses the locked wamsoft/psdfile and psdparse sources
+with Kirikiri and MIT notices. The previous Boost PSD dependency is removed.
