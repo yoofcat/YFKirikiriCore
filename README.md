@@ -351,3 +351,12 @@ Rebuild both Release slices with `python3 Scripts/build-native-runtime.py --sdks
 In each f1877f9 archive, replace SDLApplication.cpp.o with the corresponding
 CMake krkrsdl2common object using xcrun ar -r and xcrun ranlib. All other
 1,683 members per slice are byte-identical. Headers and licensing are unchanged.
+
+Mouse-down and hover callback lifetime protection comes from
+[KRPlayer 00111132](https://github.com/fishercat-studio/krplayer/commit/00111132b1f636a879243bf7779a91c268bcb7f4).
+Rebuild with `python3 Scripts/build-native-runtime.py --sdks both`.
+For the incremental Release build from f56efd6, use each SDK's CMake
+krkrsdl2common target for external/krkrz/visual/LayerManager.cpp.o,
+then xcrun ar -r and xcrun ranlib on its libKRKRCore.a. The other 1,683
+members in each arm64 archive are byte-identical. The exported headers,
+Kirikiri Z licensing and third-party notices are unchanged.
