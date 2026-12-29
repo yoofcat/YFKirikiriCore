@@ -345,3 +345,18 @@ corresponding arm64 directory. Run `python3 Scripts/sync_layer_header.py
 Use the matching App host bridge for display rotation and plugin callbacks.
 The PSD implementation uses the locked wamsoft/psdfile and psdparse sources
 with Kirikiri and MIT notices. The previous Boost PSD dependency is removed.
+
+### Motion camera coordinates
+
+[KRPlayer ec65ee78](https://github.com/yoofcat/krplayer/commit/ec65ee787bac2466d01988ec0fe6c08d18c1ae9e)
+accepts numeric x and y in addition to the existing point object on the three
+Motion player classes. The base is the FIS-216 distribution at 041ed6ca.
+Rebuild with the pinned Xcode 27.3 toolchain and
+`python3 Scripts/build-native-runtime.py --sdks both --offline`.
+For the incremental Release build, compile the Motion plugin's main.cpp
+with the same arm64 Ninja rule for each SDK. Verify that recompiling the
+parent reproduces its object byte for byte. Replace only the main.cpp.o
+referencing EmotePlayer::setCameraOffset, then regenerate the index with
+`ZERO_AR_DATE=1 xcrun ranlib`. Another main.cpp.o belongs to a different
+plugin. All 1,683 other objects in each slice retain their bytes and order.
+Public headers and third-party licenses are unchanged.
