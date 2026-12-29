@@ -345,3 +345,9 @@ corresponding arm64 directory. Run `python3 Scripts/sync_layer_header.py
 Use the matching App host bridge for display rotation and plugin callbacks.
 The PSD implementation uses the locked wamsoft/psdfile and psdparse sources
 with Kirikiri and MIT notices. The previous Boost PSD dependency is removed.
+
+For the exception-safe Window.close detach, use [KRPlayer 94cf8d62](https://github.com/yoofcat/krplayer/commit/94cf8d628f8f5060c1cad51cb3ffae86b59b0181).
+Rebuild both Release slices with `python3 Scripts/build-native-runtime.py --sdks both`.
+In each f1877f9 archive, replace SDLApplication.cpp.o with the corresponding
+CMake krkrsdl2common object using xcrun ar -r and xcrun ranlib. All other
+1,683 members per slice are byte-identical. Headers and licensing are unchanged.
