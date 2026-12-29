@@ -360,3 +360,10 @@ krkrsdl2common target for external/krkrz/visual/LayerManager.cpp.o,
 then xcrun ar -r and xcrun ranlib on its libKRKRCore.a. The other 1,683
 members in each arm64 archive are byte-identical. The exported headers,
 Kirikiri Z licensing and third-party notices are unchanged.
+
+The O25 update handles a void key in indirect TJS2 type queries when an
+object has no default property. Rebuild from
+[KRPlayer d2b5b92f](https://github.com/yoofcat/krplayer/commit/d2b5b92f8f5830c516d5556422ab2e088d2e73de)
+with `python3 Scripts/build-native-runtime.py --sdks both`. Copy each
+`libKRKRCore.a` from `ThirdParty/Artifacts/KRKRCore.xcframework` to its
+matching slice here. Public headers, source revisions and licenses are unchanged.
