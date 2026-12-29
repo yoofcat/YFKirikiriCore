@@ -45,10 +45,6 @@
       "url": "https://raw.githubusercontent.com/krkrz/fftgraph/cc73ac6e0e06bb2e5c37759a6bf147db5c9c179c/fftsg.c",
       "sha256": "19cc8d73f311ea820f8868d8a2feb4bdb8014aac0e77e4c083cc8a7888f1cc6c"
     },
-    "ThirdParty/RuntimeSources/boost_1_85_0.tar.bz2": {
-      "url": "https://archives.boost.io/release/1.85.0/source/boost_1_85_0.tar.bz2",
-      "sha256": "7009fe1faa1697476bdc7027703a2badb84e849b7b0baad5086b087b971f8617"
-    },
     "ThirdParty/RuntimeSources/SaveStructWriter/Writer.hpp": {
       "url": "https://raw.githubusercontent.com/wamsoft/json/331577f704d1d64c648646f2a4fdfd4b816f9387/Writer.hpp",
       "sha256": "62030d2c491534f67ebfcb1b4e457ead4018e6136d538e67cd4ab95a790a9d5a"
@@ -186,6 +182,14 @@
     "ThirdParty/RuntimeSources/AlphaMovie": {
       "repository": "https://github.com/wamsoft/AlphaMovie.git",
       "revision": "0a910880af86800b5c6efa09bc82582ca1c06f2a"
+    },
+    "ThirdParty/RuntimeSources/PSDFile": {
+      "repository": "https://github.com/wamsoft/psdfile.git",
+      "revision": "66de5fa890598201269be2fa3c1212b38826f3af"
+    },
+    "ThirdParty/RuntimeSources/PSDParse": {
+      "repository": "https://github.com/wamsoft/psdparse.git",
+      "revision": "a85a9eee5b6bc7fc4ea6d3b05e77d35484b3c7a1"
     },
     "ThirdParty/RuntimeSources/Krkr2": {
       "repository": "https://github.com/2468785842/krkr2.git",
@@ -325,6 +329,6 @@
     "ThirdParty/RuntimeExtras/KAGParser/KAGParser.h": "2f0b79b026ab9b90cef6b499d121b6a934e86319aec29638b29ca0cf0ac4afd0",
     "ThirdParty/RuntimeExtras/KAGParser/LICENSE": "31887f008d3666961adb51572add59709c12eb56d39066fed62b5267d380042d",
     "ThirdParty/RuntimeExtras/TextRender/LICENSE": "d4ceb28a2b6d3e482bf80e108b2043d9e595879d7f52d62f891cbc5a99e2b944",
-    "ThirdParty/RuntimeExtras/TextRender/TextResults.inc": "2aec19646f3d6347aa9de47c8e1cf28d3e0923499f397b2eb9bc7bf215860530"
+    "ThirdParty/RuntimeExtras/TextRender/TextResults.inc": "180137dd076874abd69ce754d6fbec4c7198ce0fe5ba505e1366e35c58024112"
   }
 }

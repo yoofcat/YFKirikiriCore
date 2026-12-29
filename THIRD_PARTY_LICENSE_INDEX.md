@@ -20,10 +20,10 @@
 - `external/krkrz/external/opusfile`：`external/krkrz/external/opusfile/COPYING`, `external/krkrz/external/opusfile/README.txt`
 
 - wfBasicEffect / wfTypicalDSP：宿主静态滤镜移植自 [krkr-ns d4fd1ac](https://github.com/DrFlyingPig/krkr-ns/tree/d4fd1aced2bd8160660491f25b2c1f9330430676/krkrsdl2/src/plugins/waveeffects) 的 WaveTypicalDsp.cpp、WaveBasicEffects.cpp、WaveEffect.cpp、WaveEffect.h，MIT，完整声明见 [Licenses/krkrsdl2-MIT.txt](Licenses/krkrsdl2-MIT.txt) 及 App 声明。
-- MotionPlayer / E-mote、LayerExDraw 和 PSD 解析器来自 2468785842/krkr2 `7149e207a12209430f5d44ee7d2307f9e2fba6c7`。原生适配见 ThirdParty/Patches 与 RuntimeExtras。Kirikiri 许可随 App 分发。
+- MotionPlayer / E-mote、LayerExDraw来自 2468785842/krkr2 `7149e207a12209430f5d44ee7d2307f9e2fba6c7`。原生适配见 ThirdParty/Patches 与 RuntimeExtras。Kirikiri 许可随 App 分发。
 - Blend2D: blend2d/blend2d `d2027ebfd6aaf53b190b6b3b497425fc85f14251`, zlib license in `Licenses/Blend2D.txt` and App notices.
 - KAGParser 来自 Kirikiri 2 的 cpp/core/base，原许可保存在 RuntimeExtras/KAGParser/LICENSE。TCWF 解码器基于 Kirikiri 2 的 cpp/plugins/wutcwf.cpp。两者均保留 Kirikiri 声明。
-- PSD 使用 SHA-256 锁定的 Boost 1.85.0 头文件。App 包含 Kirikiri 声明及 `Licenses/Boost.txt`。
+- PSD 解析、合成和编辑使用 wamsoft/psdparse `a85a9eee5b6bc7fc4ea6d3b05e77d35484b3c7a1`，与 wamsoft/psdfile `66de5fa8` 引用一致。MIT 声明见 `Licenses/PSDParse.txt`，复用已有 zlib。PSD 元数据绑定取自同一版本 wamsoft/psdfile，沿用吉里吉里许可。
 - 移入源码的历史出处为 CanglongCl/krkrw `e39711aa32556399c1632cac88a9bd2a7264d417`。包括 KAGParser 快照、绘图与 PSD 适配、TCWF、MultiImage 和 SliceLayer 脚本、Squirrel 移植差异及仅用于测试的 PSD 样本生成器和脚本。
 - AlphaMovie: wamsoft/AlphaMovie 0a910880af86800b5c6efa09bc82582ca1c06f2a, T.Imoto. The author's notice refers to the Kirikiri license, which is included in the App notices.
 - FFmpeg 8.1.4: revision `b591b1fc0f69af869a2462963b96ef8aeeb456b6`, `COPYING.LGPLv2.1` included in the App notices. The static LGPLv2.1 decoding subset (ASF/WMV, MOV/MP4, MPEG-PS, AVI, Ogg/Theora, Matroska/WebM, H.264/HEVC/MPEG-1/2/4/VP8/VP9/MJPEG and WMA/AAC/MP1-3/Vorbis/Opus/PCM) is configured in `Scripts/build-native-runtime.py`. A distributed binary must be accompanied by the source and a means to relink it with a modified FFmpeg.
