@@ -346,16 +346,38 @@ Use the matching App host bridge for display rotation and plugin callbacks.
 The PSD implementation uses the locked wamsoft/psdfile and psdparse sources
 with Kirikiri and MIT notices. The previous Boost PSD dependency is removed.
 
+For the exception-safe Window.close detach, use [KRPlayer 94cf8d62](https://github.com/yoofcat/krplayer/commit/94cf8d628f8f5060c1cad51cb3ffae86b59b0181).
+Rebuild both Release slices with `python3 Scripts/build-native-runtime.py --sdks both`.
+In each f1877f9 archive, replace SDLApplication.cpp.o with the corresponding
+CMake krkrsdl2common object using xcrun ar -r and xcrun ranlib. All other
+1,683 members per slice are byte-identical. Headers and licensing are unchanged.
+
+Mouse-down and hover callback lifetime protection comes from
+[KRPlayer 00111132](https://github.com/fishercat-studio/krplayer/commit/00111132b1f636a879243bf7779a91c268bcb7f4).
+Rebuild with `python3 Scripts/build-native-runtime.py --sdks both`.
+For the incremental Release build from f56efd6, use each SDK's CMake
+krkrsdl2common target for external/krkrz/visual/LayerManager.cpp.o,
+then xcrun ar -r and xcrun ranlib on its libKRKRCore.a. The other 1,683
+members in each arm64 archive are byte-identical. The exported headers,
+Kirikiri Z licensing and third-party notices are unchanged.
+
+The O25 update handles a void key in indirect TJS2 type queries when an
+object has no default property. Rebuild from
+[KRPlayer d2b5b92f](https://github.com/yoofcat/krplayer/commit/d2b5b92f8f5830c516d5556422ab2e088d2e73de)
+with `python3 Scripts/build-native-runtime.py --sdks both`. Copy each
+`libKRKRCore.a` from `ThirdParty/Artifacts/KRKRCore.xcframework` to its
+matching slice here. Public headers, source revisions and licenses are unchanged.
+
 ### Motion camera coordinates
 
-[KRPlayer ec65ee78](https://github.com/yoofcat/krplayer/commit/ec65ee787bac2466d01988ec0fe6c08d18c1ae9e)
+[KRPlayer b255f93b](https://github.com/fishercat-studio/krplayer/commit/b255f93b7f6508a35cef30ccca5c375624745715)
 accepts numeric x and y in addition to the existing point object on the three
-Motion player classes. The base is the FIS-216 distribution at 041ed6ca.
+Motion player classes. The base is the O25 distribution at 7b88e52.
 Rebuild with the pinned Xcode 27.3 toolchain and
 `python3 Scripts/build-native-runtime.py --sdks both --offline`.
 For the incremental Release build, compile the Motion plugin's main.cpp
 with the same arm64 Ninja rule for each SDK. Verify that recompiling the
-parent reproduces its object byte for byte. Replace only the main.cpp.o
+FIS-216 parent reproduces its object byte for byte. Both original Motion objects match 7b88e52. Replace only the main.cpp.o
 referencing EmotePlayer::setCameraOffset, then regenerate the index with
 `ZERO_AR_DATE=1 xcrun ranlib`. Another main.cpp.o belongs to a different
 plugin. All 1,683 other objects in each slice retain their bytes and order.
