@@ -367,3 +367,18 @@ object has no default property. Rebuild from
 with `python3 Scripts/build-native-runtime.py --sdks both`. Copy each
 `libKRKRCore.a` from `ThirdParty/Artifacts/KRKRCore.xcframework` to its
 matching slice here. Public headers, source revisions and licenses are unchanged.
+
+### Motion camera coordinates
+
+[KRPlayer b255f93b](https://github.com/fishercat-studio/krplayer/commit/b255f93b7f6508a35cef30ccca5c375624745715)
+accepts numeric x and y in addition to the existing point object on the three
+Motion player classes. The base is the O25 distribution at 7b88e52.
+Rebuild with the pinned Xcode 27.3 toolchain and
+`python3 Scripts/build-native-runtime.py --sdks both --offline`.
+For the incremental Release build, compile the Motion plugin's main.cpp
+with the same arm64 Ninja rule for each SDK. Verify that recompiling the
+FIS-216 parent reproduces its object byte for byte. Both original Motion objects match 7b88e52. Replace only the main.cpp.o
+referencing EmotePlayer::setCameraOffset, then regenerate the index with
+`ZERO_AR_DATE=1 xcrun ranlib`. Another main.cpp.o belongs to a different
+plugin. All 1,683 other objects in each slice retain their bytes and order.
+Public headers and third-party licenses are unchanged.
