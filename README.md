@@ -400,3 +400,11 @@ For each SDK, the Release build from ecae6db was updated using the staged
 KRPlayer patch and the krkrsdl2common blend_function.cpp.o target, then
 `xcrun ar -r` and `xcrun ranlib`. The other 1,683 members per slice match
 byte for byte. Headers, dependencies and licenses are unchanged.
+
+### Photoshop multiply coverage
+
+KRPlayer eec7e62bc739c59618b91392cdd36feea554e8fb updates the four PsMulBlend paths to match
+KrkrZ SSE2 interpolation. The Release blend_function.cpp.o was rebuilt from
+the combined ordinary alpha and multiply patches for each SDK, then replaced
+with xcrun ar -r and xcrun ranlib on top of 90584f2. All other 1,683 members
+per slice, headers, dependencies and licenses are unchanged.
