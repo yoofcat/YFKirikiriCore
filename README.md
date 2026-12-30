@@ -382,3 +382,12 @@ referencing EmotePlayer::setCameraOffset, then regenerate the index with
 `ZERO_AR_DATE=1 xcrun ranlib`. Another main.cpp.o belongs to a different
 plugin. All 1,683 other objects in each slice retain their bytes and order.
 Public headers and third-party licenses are unchanged.
+
+The iOS audio queue recovery change comes from
+[KRPlayer cf78f0bd](https://github.com/yoofcat/krplayer/commit/cf78f0bd3d3c7c1029ceb93b41c783a22fecc249).
+For a full rebuild use `python3 Scripts/build-native-runtime.py --sdks both`.
+For this incremental build from 331708b, compile the SDL2-static
+`src/audio/coreaudio/SDL_coreaudio.m.o` target with the same Release CMake
+configuration for each SDK. Replace that member in each corresponding archive
+with `xcrun ar -r` and refresh with `xcrun ranlib`. The other 1,683 members
+per slice are byte-identical. Headers, dependency versions and licenses are unchanged.
