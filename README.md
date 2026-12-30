@@ -391,3 +391,12 @@ For this incremental build from 331708b, compile the SDL2-static
 configuration for each SDK. Replace that member in each corresponding archive
 with `xcrun ar -r` and refresh with `xcrun ranlib`. The other 1,683 members
 per slice are byte-identical. Headers, dependency versions and licenses are unchanged.
+
+### ARM64 alpha blend
+
+KRPlayer 2b0247e0630220d7932ae8a475c235925d0cac89 updates the NEON AlphaBlend and AlphaBlend_o
+paths to blend the fourth channel as in the KrkrZ SSE2 implementation.
+For each SDK, the Release build from ecae6db was updated using the staged
+KRPlayer patch and the krkrsdl2common blend_function.cpp.o target, then
+`xcrun ar -r` and `xcrun ranlib`. The other 1,683 members per slice match
+byte for byte. Headers, dependencies and licenses are unchanged.
