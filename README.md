@@ -398,5 +398,5 @@ KRPlayer 2b0247e0630220d7932ae8a475c235925d0cac89 updates the NEON AlphaBlend an
 paths to blend the fourth channel as in the KrkrZ SSE2 implementation.
 For each SDK, the Release build from ecae6db was updated using the staged
 KRPlayer patch and the krkrsdl2common blend_function.cpp.o target, then
- and . The other 1,683 members per slice match
+`xcrun ar -r` and `xcrun ranlib`. The other 1,683 members per slice match
 byte for byte. Headers, dependencies and licenses are unchanged.
