@@ -233,7 +233,22 @@ class tTVPLayerManager : public iTVPLayerManager, public tTVPDrawable
 	tTJSNI_BaseLayer * CaptureOwner;
 	tTJSNI_BaseLayer * LastMouseMoveSent;
 	std::vector<tTVPTouchCaptureLayer> TouchCapture;	//!< 同時タッチ数は多くても10点程度なのでvectorで持つ(ほぼ1or2点)
-	tjs_int64 ReleaseTouchCaptureIDMark;	//!< last touch down id
+	// Each synchronous dispatch can be cancelled independently by ID.
+	struct TouchDispatch {
+		TouchDispatch *&Head;
+		TouchDispatch *Previous;
+		tjs_uint32 ID;
+		bool Cancelled = false;
+
+		TouchDispatch(TouchDispatch *&head, tjs_uint32 id)
+			: Head(head), Previous(head), ID(id) { Head = this; }
+		~TouchDispatch() { Head = Previous; }
+	};
+	TouchDispatch *ActiveTouch = nullptr;
+	void CancelTouchDispatch(tjs_uint32 id) {
+		for(auto *p = ActiveTouch; p; p = p->Previous)
+			if(p->ID == id) p->Cancelled = true;
+	}
 
 	std::vector<tTJSNI_BaseLayer *> ModalLayerVector;
 		// pointer to modal layer vector
