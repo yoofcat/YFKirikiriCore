@@ -11,12 +11,14 @@
 #ifndef tjsDateParserH
 #define tjsDateParserH
 
+#include <time.h>
 #include "tjsTypes.h"
 #include "tjsdate.tab.hpp"
 
 
 namespace TJS
 {
+time_t TJSCalendarTime(tm value, bool utc);
 
 
 //---------------------------------------------------------------------------
