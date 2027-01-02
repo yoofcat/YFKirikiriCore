@@ -408,3 +408,12 @@ KrkrZ SSE2 interpolation. The Release blend_function.cpp.o was rebuilt from
 the combined ordinary alpha and multiply patches for each SDK, then replaced
 with xcrun ar -r and xcrun ranlib on top of 90584f2. All other 1,683 members
 per slice, headers, dependencies and licenses are unchanged.
+
+### Hosted keyboard state
+
+[KRPlayer c276636b](https://github.com/yoofcat/krplayer/commit/c276636b12ce21b3cb1cdd44c3167dfc8b316e57)
+updates hosted key polling, repeat and modifier flags. Build the locked
+sources with `python3 Scripts/build-native-runtime.py --sdks both --offline`.
+For each arm64 SDK, replace SDLApplication.cpp.o in the archive from 1d0f626
+using the corresponding Release object, xcrun ar -r and xcrun ranlib.
+All other 1,683 members per slice, headers and licenses are unchanged.
