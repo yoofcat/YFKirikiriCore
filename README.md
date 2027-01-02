@@ -4,7 +4,7 @@ YFKirikiriCore packages the KRPlayer native Kirikiri runtime as a Swift Package 
 
 The package contains an arm64 iOS device slice and an arm64 iOS Simulator slice. The binary is a static library with the public native headers consumed by KRPlayer's Objective-C++ bridge.
 
-This compatibility audit candidate tracks [KRPlayer source f0119908](https://github.com/yoofcat/krplayer/commit/f01199080f1aca3ce9c0e4a32c4cebf7bbfa4406) in [KRPlayer #371](https://github.com/yoofcat/krplayer/pull/371).
+This compatibility audit candidate tracks [KRPlayer source 0c1d712d](https://github.com/yoofcat/krplayer/commit/0c1d712d980c469112b60475d90848d523e2edec) in [KRPlayer #371](https://github.com/yoofcat/krplayer/pull/371).
 Both arm64 slices use the unchanged source lock and license inventory. Rebuild from that revision with `python3 Scripts/build-native-runtime.py --sdks both` after preparing the pinned sources.
 
 ## Usage
